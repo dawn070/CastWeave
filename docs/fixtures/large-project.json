@@ -1,0 +1,757 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-11-29T02:02:55.945Z",
+  "project": {
+    "id": "project_large",
+    "name": "压力测试项目",
+    "schemaVersion": 1,
+    "createdAt": "2026-11-29T02:02:55.946Z",
+    "updatedAt": "2026-11-29T02:02:55.946Z"
+  },
+  "groups": [
+    {
+      "id": "group_a",
+      "projectId": "project_large",
+      "name": "甲家",
+      "type": "family",
+      "color": "#2563eb"
+    },
+    {
+      "id": "group_b",
+      "projectId": "project_large",
+      "name": "乙家",
+      "type": "family",
+      "color": "#db2777"
+    },
+    {
+      "id": "group_c",
+      "projectId": "project_large",
+      "name": "丙家",
+      "type": "family",
+      "color": "#ea580c"
+    },
+    {
+      "id": "group_d",
+      "projectId": "project_large",
+      "name": "丁家",
+      "type": "family",
+      "color": "#059669"
+    },
+    {
+      "id": "group_e",
+      "projectId": "project_large",
+      "name": "戊家",
+      "type": "family",
+      "color": "#7c3aed"
+    }
+  ],
+  "persons": [
+    {
+      "id": "person_01",
+      "projectId": "project_large",
+      "name": "甲01",
+      "aliases": [
+        "甲家老大"
+      ],
+      "groupIds": [
+        "group_a"
+      ],
+      "description": "甲家第 1 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_02",
+      "projectId": "project_large",
+      "name": "甲02",
+      "aliases": [],
+      "groupIds": [
+        "group_a"
+      ],
+      "description": "甲家第 2 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_03",
+      "projectId": "project_large",
+      "name": "甲03",
+      "aliases": [],
+      "groupIds": [
+        "group_a"
+      ],
+      "description": "甲家第 3 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_04",
+      "projectId": "project_large",
+      "name": "甲04",
+      "aliases": [],
+      "groupIds": [
+        "group_a"
+      ],
+      "description": "甲家第 4 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_05",
+      "projectId": "project_large",
+      "name": "甲05",
+      "aliases": [],
+      "groupIds": [
+        "group_a"
+      ],
+      "description": "甲家第 5 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_06",
+      "projectId": "project_large",
+      "name": "甲06",
+      "aliases": [],
+      "groupIds": [
+        "group_a"
+      ],
+      "description": "甲家第 6 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_07",
+      "projectId": "project_large",
+      "name": "乙01",
+      "aliases": [
+        "乙家老大"
+      ],
+      "groupIds": [
+        "group_b"
+      ],
+      "description": "乙家第 1 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_08",
+      "projectId": "project_large",
+      "name": "乙02",
+      "aliases": [],
+      "groupIds": [
+        "group_b"
+      ],
+      "description": "乙家第 2 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_09",
+      "projectId": "project_large",
+      "name": "乙03",
+      "aliases": [],
+      "groupIds": [
+        "group_b"
+      ],
+      "description": "乙家第 3 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_10",
+      "projectId": "project_large",
+      "name": "乙04",
+      "aliases": [],
+      "groupIds": [
+        "group_b"
+      ],
+      "description": "乙家第 4 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_11",
+      "projectId": "project_large",
+      "name": "乙05",
+      "aliases": [],
+      "groupIds": [
+        "group_b"
+      ],
+      "description": "乙家第 5 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_12",
+      "projectId": "project_large",
+      "name": "乙06",
+      "aliases": [],
+      "groupIds": [
+        "group_b"
+      ],
+      "description": "乙家第 6 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_13",
+      "projectId": "project_large",
+      "name": "丙01",
+      "aliases": [
+        "丙家老大"
+      ],
+      "groupIds": [
+        "group_c"
+      ],
+      "description": "丙家第 1 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_14",
+      "projectId": "project_large",
+      "name": "丙02",
+      "aliases": [],
+      "groupIds": [
+        "group_c"
+      ],
+      "description": "丙家第 2 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_15",
+      "projectId": "project_large",
+      "name": "丙03",
+      "aliases": [],
+      "groupIds": [
+        "group_c"
+      ],
+      "description": "丙家第 3 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_16",
+      "projectId": "project_large",
+      "name": "丙04",
+      "aliases": [],
+      "groupIds": [
+        "group_c"
+      ],
+      "description": "丙家第 4 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_17",
+      "projectId": "project_large",
+      "name": "丙05",
+      "aliases": [],
+      "groupIds": [
+        "group_c"
+      ],
+      "description": "丙家第 5 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_18",
+      "projectId": "project_large",
+      "name": "丙06",
+      "aliases": [],
+      "groupIds": [
+        "group_c"
+      ],
+      "description": "丙家第 6 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_19",
+      "projectId": "project_large",
+      "name": "丁01",
+      "aliases": [
+        "丁家老大"
+      ],
+      "groupIds": [
+        "group_d"
+      ],
+      "description": "丁家第 1 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_20",
+      "projectId": "project_large",
+      "name": "丁02",
+      "aliases": [],
+      "groupIds": [
+        "group_d"
+      ],
+      "description": "丁家第 2 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_21",
+      "projectId": "project_large",
+      "name": "丁03",
+      "aliases": [],
+      "groupIds": [
+        "group_d"
+      ],
+      "description": "丁家第 3 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_22",
+      "projectId": "project_large",
+      "name": "丁04",
+      "aliases": [],
+      "groupIds": [
+        "group_d"
+      ],
+      "description": "丁家第 4 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_23",
+      "projectId": "project_large",
+      "name": "丁05",
+      "aliases": [],
+      "groupIds": [
+        "group_d"
+      ],
+      "description": "丁家第 5 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_24",
+      "projectId": "project_large",
+      "name": "丁06",
+      "aliases": [],
+      "groupIds": [
+        "group_d"
+      ],
+      "description": "丁家第 6 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_25",
+      "projectId": "project_large",
+      "name": "戊01",
+      "aliases": [
+        "戊家老大"
+      ],
+      "groupIds": [
+        "group_e"
+      ],
+      "description": "戊家第 1 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_26",
+      "projectId": "project_large",
+      "name": "戊02",
+      "aliases": [],
+      "groupIds": [
+        "group_e"
+      ],
+      "description": "戊家第 2 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_27",
+      "projectId": "project_large",
+      "name": "戊03",
+      "aliases": [],
+      "groupIds": [
+        "group_e"
+      ],
+      "description": "戊家第 3 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_28",
+      "projectId": "project_large",
+      "name": "戊04",
+      "aliases": [],
+      "groupIds": [
+        "group_e"
+      ],
+      "description": "戊家第 4 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_29",
+      "projectId": "project_large",
+      "name": "戊05",
+      "aliases": [],
+      "groupIds": [
+        "group_e"
+      ],
+      "description": "戊家第 5 位成员。",
+      "notes": ""
+    },
+    {
+      "id": "person_30",
+      "projectId": "project_large",
+      "name": "戊06",
+      "aliases": [],
+      "groupIds": [
+        "group_e"
+      ],
+      "description": "戊家第 6 位成员。",
+      "notes": ""
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation_01",
+      "projectId": "project_large",
+      "sourceId": "person_01",
+      "targetId": "person_02",
+      "type": "夫妻",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_02",
+      "projectId": "project_large",
+      "sourceId": "person_01",
+      "targetId": "person_03",
+      "type": "父子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_03",
+      "projectId": "project_large",
+      "sourceId": "person_02",
+      "targetId": "person_03",
+      "type": "母子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_04",
+      "projectId": "project_large",
+      "sourceId": "person_03",
+      "targetId": "person_04",
+      "type": "兄弟",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_05",
+      "projectId": "project_large",
+      "sourceId": "person_04",
+      "targetId": "person_05",
+      "type": "姐妹",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_06",
+      "projectId": "project_large",
+      "sourceId": "person_05",
+      "targetId": "person_06",
+      "type": "同事",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_07",
+      "projectId": "project_large",
+      "sourceId": "person_06",
+      "targetId": "person_01",
+      "type": "朋友",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_08",
+      "projectId": "project_large",
+      "sourceId": "person_07",
+      "targetId": "person_08",
+      "type": "夫妻",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_09",
+      "projectId": "project_large",
+      "sourceId": "person_07",
+      "targetId": "person_09",
+      "type": "父子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_10",
+      "projectId": "project_large",
+      "sourceId": "person_08",
+      "targetId": "person_09",
+      "type": "母子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_11",
+      "projectId": "project_large",
+      "sourceId": "person_09",
+      "targetId": "person_10",
+      "type": "兄弟",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_12",
+      "projectId": "project_large",
+      "sourceId": "person_10",
+      "targetId": "person_11",
+      "type": "姐妹",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_13",
+      "projectId": "project_large",
+      "sourceId": "person_11",
+      "targetId": "person_12",
+      "type": "同事",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_14",
+      "projectId": "project_large",
+      "sourceId": "person_12",
+      "targetId": "person_07",
+      "type": "朋友",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_15",
+      "projectId": "project_large",
+      "sourceId": "person_13",
+      "targetId": "person_14",
+      "type": "夫妻",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_16",
+      "projectId": "project_large",
+      "sourceId": "person_13",
+      "targetId": "person_15",
+      "type": "父子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_17",
+      "projectId": "project_large",
+      "sourceId": "person_14",
+      "targetId": "person_15",
+      "type": "母子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_18",
+      "projectId": "project_large",
+      "sourceId": "person_15",
+      "targetId": "person_16",
+      "type": "兄弟",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_19",
+      "projectId": "project_large",
+      "sourceId": "person_16",
+      "targetId": "person_17",
+      "type": "姐妹",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_20",
+      "projectId": "project_large",
+      "sourceId": "person_17",
+      "targetId": "person_18",
+      "type": "同事",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_21",
+      "projectId": "project_large",
+      "sourceId": "person_18",
+      "targetId": "person_13",
+      "type": "朋友",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_22",
+      "projectId": "project_large",
+      "sourceId": "person_19",
+      "targetId": "person_20",
+      "type": "夫妻",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_23",
+      "projectId": "project_large",
+      "sourceId": "person_19",
+      "targetId": "person_21",
+      "type": "父子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_24",
+      "projectId": "project_large",
+      "sourceId": "person_20",
+      "targetId": "person_21",
+      "type": "母子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_25",
+      "projectId": "project_large",
+      "sourceId": "person_21",
+      "targetId": "person_22",
+      "type": "兄弟",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_26",
+      "projectId": "project_large",
+      "sourceId": "person_22",
+      "targetId": "person_23",
+      "type": "姐妹",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_27",
+      "projectId": "project_large",
+      "sourceId": "person_23",
+      "targetId": "person_24",
+      "type": "同事",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_28",
+      "projectId": "project_large",
+      "sourceId": "person_24",
+      "targetId": "person_19",
+      "type": "朋友",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_29",
+      "projectId": "project_large",
+      "sourceId": "person_25",
+      "targetId": "person_26",
+      "type": "夫妻",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_30",
+      "projectId": "project_large",
+      "sourceId": "person_25",
+      "targetId": "person_27",
+      "type": "父子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_31",
+      "projectId": "project_large",
+      "sourceId": "person_26",
+      "targetId": "person_27",
+      "type": "母子",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_32",
+      "projectId": "project_large",
+      "sourceId": "person_27",
+      "targetId": "person_28",
+      "type": "兄弟",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_33",
+      "projectId": "project_large",
+      "sourceId": "person_28",
+      "targetId": "person_29",
+      "type": "姐妹",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_34",
+      "projectId": "project_large",
+      "sourceId": "person_29",
+      "targetId": "person_30",
+      "type": "同事",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_35",
+      "projectId": "project_large",
+      "sourceId": "person_30",
+      "targetId": "person_25",
+      "type": "朋友",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_36",
+      "projectId": "project_large",
+      "sourceId": "person_01",
+      "targetId": "person_02",
+      "type": "订婚",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_37",
+      "projectId": "project_large",
+      "sourceId": "person_03",
+      "targetId": "person_02",
+      "type": "师生",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_38",
+      "projectId": "project_large",
+      "sourceId": "person_01",
+      "targetId": "person_07",
+      "type": "夫妻",
+      "directed": true,
+      "notes": ""
+    },
+    {
+      "id": "relation_39",
+      "projectId": "project_large",
+      "sourceId": "person_02",
+      "targetId": "person_08",
+      "type": "父子",
+      "directed": false,
+      "notes": ""
+    },
+    {
+      "id": "relation_40",
+      "projectId": "project_large",
+      "sourceId": "person_03",
+      "targetId": "person_13",
+      "type": "母女",
+      "directed": true,
+      "notes": ""
+    }
+  ],
+  "layouts": [],
+  "viewState": {
+    "viewport": null,
+    "collapsedGroupIds": []
+  }
+}

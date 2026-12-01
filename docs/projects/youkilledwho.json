@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-11-29T02:37:17.101Z",
+  "project": {
+    "createdAt": "2026-11-24T21:00:00+08:00",
+    "id": "project_001",
+    "name": "你杀了谁",
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-26T15:57:00+08:00"
+  },
+  "groups": [
+    {
+      "color": "#2563eb",
+      "id": "group_sakuraki",
+      "name": "樱木家",
+      "projectId": "project_001",
+      "type": "family"
+    },
+    {
+      "color": "#db2777",
+      "id": "group_kurihara",
+      "name": "栗原家",
+      "projectId": "project_001",
+      "type": "family"
+    },
+    {
+      "color": "#ea580c",
+      "id": "group_takatsuka",
+      "name": "高塚家",
+      "projectId": "project_001",
+      "type": "family"
+    },
+    {
+      "color": "#059669",
+      "id": "group_kosaka",
+      "name": "小坂家",
+      "projectId": "project_001",
+      "type": "family"
+    },
+    {
+      "color": "#7c3aed",
+      "id": "group_yamanouchi",
+      "name": "山之内家",
+      "projectId": "project_001",
+      "type": "family"
+    }
+  ],
+  "persons": [
+    {
+      "aliases": [
+        "千鹤"
+      ],
+      "description": "樱木家女主人。",
+      "groupIds": [
+        "group_sakuraki"
+      ],
+      "id": "person_chizuru",
+      "name": "樱木千鹤",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "洋一"
+      ],
+      "description": "樱木家男主人，公司职员。",
+      "groupIds": [
+        "group_sakuraki"
+      ],
+      "id": "person_yoichi",
+      "name": "樱木洋一",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "理惠"
+      ],
+      "description": "长女，已订婚。",
+      "groupIds": [
+        "group_sakuraki"
+      ],
+      "id": "person_rie",
+      "name": "樱木理惠",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "雅也"
+      ],
+      "description": "樱木理惠的未婚夫。",
+      "groupIds": [
+        "group_sakuraki"
+      ],
+      "id": "person_masaya",
+      "name": "的场雅也",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "由美子"
+      ],
+      "description": "栗原家女主人。",
+      "groupIds": [
+        "group_kurihara"
+      ],
+      "id": "person_yumiko",
+      "name": "栗原由美子",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "正则"
+      ],
+      "description": "栗原家男主人。",
+      "groupIds": [
+        "group_kurihara"
+      ],
+      "id": "person_masanao",
+      "name": "栗原正则",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "朋香"
+      ],
+      "description": "长女。",
+      "groupIds": [
+        "group_kurihara"
+      ],
+      "id": "person_tomoka",
+      "name": "栗原朋香",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "桂子"
+      ],
+      "description": "高塚家女主人。",
+      "groupIds": [
+        "group_takatsuka"
+      ],
+      "id": "person_keiko",
+      "name": "高塚桂子",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "俊策"
+      ],
+      "description": "高塚家男主人。",
+      "groupIds": [
+        "group_takatsuka"
+      ],
+      "id": "person_shunsaku",
+      "name": "高塚俊策",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "七海"
+      ],
+      "description": "海斗之母。",
+      "groupIds": [
+        "group_kosaka"
+      ],
+      "id": "person_nanami",
+      "name": "小坂七海",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "海斗"
+      ],
+      "description": "长子。",
+      "groupIds": [
+        "group_kosaka"
+      ],
+      "id": "person_kaito",
+      "name": "小坂海斗",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "均"
+      ],
+      "description": "海斗之父。",
+      "groupIds": [
+        "group_kosaka"
+      ],
+      "id": "person_hitoshi",
+      "name": "小坂均",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "静枝"
+      ],
+      "description": "鹫尾春娜的姑姑。",
+      "groupIds": [
+        "group_yamanouchi"
+      ],
+      "id": "person_shizue",
+      "name": "山之内静枝",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "春娜"
+      ],
+      "description": "山之内静枝的侄女。",
+      "groupIds": [
+        "group_yamanouchi"
+      ],
+      "id": "person_haruna",
+      "name": "鹫尾春娜",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "英辅"
+      ],
+      "description": "鹫尾春娜之夫。",
+      "groupIds": [
+        "group_yamanouchi"
+      ],
+      "id": "person_eisuke",
+      "name": "鹫尾英辅",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "登纪子"
+      ],
+      "description": "加贺恭一郎父亲的保姆。",
+      "groupIds": [],
+      "id": "person_tokiko",
+      "name": "金森登纪子",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "加贺"
+      ],
+      "description": "警视厅搜查一课的刑警。",
+      "groupIds": [],
+      "id": "person_kaga",
+      "name": "加贺恭一郎",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "大志"
+      ],
+      "description": "凶手。",
+      "groupIds": [],
+      "id": "person_hinokawa",
+      "name": "桧川大志",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "榊"
+      ],
+      "description": "",
+      "groupIds": [],
+      "id": "person_sakaki",
+      "name": "榊警官",
+      "notes": "",
+      "projectId": "project_001"
+    },
+    {
+      "aliases": [
+        "久纳真穗",
+        "真穗"
+      ],
+      "description": "桧川大志的妹妹，旧姓久纳。",
+      "groupIds": [],
+      "id": "person_mao",
+      "name": "桧川真穗",
+      "notes": "",
+      "projectId": "project_001"
+    }
+  ],
+  "relations": [
+    {
+      "directed": false,
+      "id": "relation_01",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_chizuru",
+      "targetId": "person_yoichi",
+      "type": "夫妻"
+    },
+    {
+      "directed": true,
+      "id": "relation_02",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_chizuru",
+      "targetId": "person_rie",
+      "type": "母女"
+    },
+    {
+      "directed": true,
+      "id": "relation_03",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_yoichi",
+      "targetId": "person_rie",
+      "type": "父女"
+    },
+    {
+      "directed": false,
+      "id": "relation_04",
+      "notes": "的场雅也是樱木理惠的未婚夫",
+      "projectId": "project_001",
+      "sourceId": "person_rie",
+      "targetId": "person_masaya",
+      "type": "订婚"
+    },
+    {
+      "directed": false,
+      "id": "relation_05",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_yumiko",
+      "targetId": "person_masanao",
+      "type": "夫妻"
+    },
+    {
+      "directed": true,
+      "id": "relation_06",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_yumiko",
+      "targetId": "person_tomoka",
+      "type": "母女"
+    },
+    {
+      "directed": true,
+      "id": "relation_07",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_masanao",
+      "targetId": "person_tomoka",
+      "type": "父女"
+    },
+    {
+      "directed": false,
+      "id": "relation_08",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_keiko",
+      "targetId": "person_shunsaku",
+      "type": "夫妻"
+    },
+    {
+      "directed": true,
+      "id": "relation_09",
+      "notes": "小坂均在职场上是高塚俊策的下属",
+      "projectId": "project_001",
+      "sourceId": "person_hitoshi",
+      "targetId": "person_shunsaku",
+      "type": "下属"
+    },
+    {
+      "directed": false,
+      "id": "relation_10",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_nanami",
+      "targetId": "person_hitoshi",
+      "type": "夫妻"
+    },
+    {
+      "directed": true,
+      "id": "relation_11",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_nanami",
+      "targetId": "person_kaito",
+      "type": "母子"
+    },
+    {
+      "directed": true,
+      "id": "relation_12",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_hitoshi",
+      "targetId": "person_kaito",
+      "type": "父子"
+    },
+    {
+      "directed": true,
+      "id": "relation_13",
+      "notes": "鹫尾春娜是山之内静枝的侄女",
+      "projectId": "project_001",
+      "sourceId": "person_shizue",
+      "targetId": "person_haruna",
+      "type": "侄女"
+    },
+    {
+      "directed": true,
+      "id": "relation_14",
+      "notes": "鹫尾英辅是山之内静枝的侄女婿",
+      "projectId": "project_001",
+      "sourceId": "person_shizue",
+      "targetId": "person_eisuke",
+      "type": "侄女婿"
+    },
+    {
+      "directed": false,
+      "id": "relation_15",
+      "notes": "",
+      "projectId": "project_001",
+      "sourceId": "person_eisuke",
+      "targetId": "person_haruna",
+      "type": "夫妻"
+    },
+    {
+      "directed": false,
+      "id": "relation_16",
+      "notes": "金森登纪子是鹫尾春娜的前辈同事",
+      "projectId": "project_001",
+      "sourceId": "person_haruna",
+      "targetId": "person_tokiko",
+      "type": "同事（前辈）"
+    },
+    {
+      "directed": true,
+      "id": "relation_17",
+      "notes": "金森登纪子照顾加贺恭一郎的父亲",
+      "projectId": "project_001",
+      "sourceId": "person_tokiko",
+      "targetId": "person_kaga",
+      "type": "父亲的保姆"
+    },
+    {
+      "directed": true,
+      "id": "relation_18",
+      "notes": "桧川真穗是桧川大志的妹妹；原著关系图标注「姐妹」",
+      "projectId": "project_001",
+      "sourceId": "person_mao",
+      "targetId": "person_hinokawa",
+      "type": "兄妹"
+    }
+  ],
+  "layouts": [
+    {
+      "personId": "person_chizuru",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 864.9087427550128,
+      "y": 225.42841857809464
+    },
+    {
+      "personId": "person_yoichi",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 901.9622647412032,
+      "y": 60
+    },
+    {
+      "personId": "person_rie",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 1029.2965260816607,
+      "y": 175.20841655011316
+    },
+    {
+      "personId": "person_masaya",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 1197.7286575748617,
+      "y": 215.29083931062513
+    },
+    {
+      "personId": "person_yumiko",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 160.20678183872627,
+      "y": 449.68901593083575
+    },
+    {
+      "personId": "person_masanao",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 24,
+      "y": 347.96530885555444
+    },
+    {
+      "personId": "person_tomoka",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 180.19870541368357,
+      "y": 280.86862915313327
+    },
+    {
+      "personId": "person_keiko",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 192.17119635670053,
+      "y": 84.86862915313327
+    },
+    {
+      "personId": "person_shunsaku",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 24,
+      "y": 60
+    },
+    {
+      "personId": "person_nanami",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 1001.1155245937391,
+      "y": 590.2488053557971
+    },
+    {
+      "personId": "person_kaito",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 1021.1074481686964,
+      "y": 421.42841857809464
+    },
+    {
+      "personId": "person_hitoshi",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 864.9087427550128,
+      "y": 488.52509828051586
+    },
+    {
+      "personId": "person_shizue",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 576.3779781954267,
+      "y": 228.82038677770248
+    },
+    {
+      "personId": "person_haruna",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 440.17119635670053,
+      "y": 127.0966797024212
+    },
+    {
+      "personId": "person_eisuke",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 596.3699017703841,
+      "y": 60
+    },
+    {
+      "personId": "person_tokiko",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 608.3423927134011,
+      "y": 449.68901593083575
+    },
+    {
+      "personId": "person_kaga",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 440.17119635670053,
+      "y": 424.8203867777025
+    },
+    {
+      "personId": "person_hinokawa",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 440.9087427550127,
+      "y": 537.6890159308357
+    },
+    {
+      "personId": "person_sakaki",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 616.9087427550128,
+      "y": 537.6890159308357
+    },
+    {
+      "personId": "person_mao",
+      "pinned": false,
+      "projectId": "project_001",
+      "x": 440.17119635670053,
+      "y": 707.6874159977492
+    }
+  ],
+  "viewState": {
+    "collapsedGroupIds": [],
+    "viewport": {
+      "x": 32,
+      "y": 183.27508658720444,
+      "zoom": 0.5623371785752416
+    }
+  }
+}

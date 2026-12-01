@@ -1,0 +1,10 @@
+node_modules/
+dist/
+spike/
+docs/
+test-results/
+playwright-report/
+.tmp-*
+*.md
+package-lock.json
+小说人物关系.*

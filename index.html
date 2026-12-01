@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="NovelMap：手动录入型小说人物关系管理与可视化工具" />
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%app-icon-512.png" />
+    <meta name="application-name" content="NovelMap" />
+    <title>NovelMap · 小说人物关系图</title>
+    <style>
+      /* 启动占位：React 挂载前先画出界面骨架，避免首屏空白 */
+      .nm-boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #f2f2f7;
+        color: #6e6e73;
+        font:
+          13px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+      }
+      .dark .nm-boot {
+        background: #0b0b0f;
+        color: #98989d;
+      }
+      .nm-boot__mark {
+        display: flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #0a84ff, #0051d5);
+        box-shadow: 0 8px 24px rgb(0 80 200 / 25%);
+        color: #fff;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .nm-boot__bar {
+        width: 120px;
+        height: 3px;
+        overflow: hidden;
+        border-radius: 2px;
+        background: rgb(120 120 128 / 20%);
+      }
+      .nm-boot__bar::after {
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: 2px;
+        background: #0a84ff;
+        content: '';
+        animation: nm-boot-slide 1s ease-in-out infinite;
+      }
+      @keyframes nm-boot-slide {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(350%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nm-boot__bar::after {
+          width: 100%;
+          animation: none;
+        }
+      }
+    </style>
+    <script>
+      // 首帧前应用主题，避免深色模式闪白；逻辑与 src/stores/theme-store.ts 一致
+      try {
+        var mode = localStorage.getItem('novelmap:theme') || 'system'
+        var dark =
+          mode === 'dark' ||
+          (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+      } catch (error) {
+        /* localStorage 不可用时按浅色启动 */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="nm-boot" role="status" aria-label="正在打开 NovelMap">
+        <div class="nm-boot__mark" aria-hidden="true">N</div>
+        <p>正在打开项目…</p>
+        <div class="nm-boot__bar" aria-hidden="true"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

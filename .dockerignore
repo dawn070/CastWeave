@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.zcode
+spike
+test-results
+docs
+*.pdf
+*.pptx

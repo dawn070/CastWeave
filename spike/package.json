@@ -1,0 +1,29 @@
+{
+  "name": "novelmap-spike",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "NovelMap 阶段 0：React Flow / Cytoscape.js / AntV G6 三引擎技术验证原型",
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --port 5181 --strictPort"
+  },
+  "dependencies": {
+    "@antv/g6": "^5.1.1",
+    "@xyflow/react": "^13.0.3",
+    "cytoscape": "^3.35.0",
+    "cytoscape-fcose": "^2.2.0",
+    "elkjs": "^0.12.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.8"
+  }
+}

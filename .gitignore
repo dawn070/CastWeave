@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vite/
+test-results/
+playwright-report/
+.tmp-*
+.zcode/
+*.local
+.DS_Store
+Thumbs.db
+
+# 用户提供的原著素材：不进入公开仓库（第三方版权）
+*.pdf
+*.ppt
+*.pptx

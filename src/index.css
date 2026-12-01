@@ -1,0 +1,396 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * NovelMap 设计 token（阶段 6）
+ *
+ * 参照 Freeform 的 iPad 生产力风：浅色 + 深色两套，
+ * 材质只用于固定界面层（顶栏 / 左栏 / 浮动 inspector / 浮动工具栏），
+ * 画布本体保持清晰。颜色按 Apple 系统色板选取，
+ * 正文与次要文字均满足 WCAG AA（详见 docs/architecture/design-system.md）。
+ */
+:root {
+  color-scheme: light;
+
+  /* 字体：Inter 负责拉丁字母与数字，中文回落到系统字体 */
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+
+  /* 表面与背景 */
+  --background: #f2f2f7;
+  --foreground: #1c1c1e;
+  --canvas: #f7f7fa;
+  --surface: #ffffff;
+  --surface-foreground: #1c1c1e;
+  --material: rgb(255 255 255 / 0.72);
+  --material-strong: rgb(255 255 255 / 0.86);
+  --material-overlay: rgb(255 255 255 / 0.55);
+  --dot: rgb(60 60 67 / 0.13);
+  --fill: rgb(118 118 128 / 0.1);
+  --fill-hover: rgb(118 118 128 / 0.16);
+  --separator: rgb(60 60 67 / 0.12);
+
+  /* 强调色：文字与填充分开，保证两种用途都达到 AA */
+  --primary: #0066cc;
+  --primary-foreground: #ffffff;
+  --primary-solid: #0066cc;
+  --primary-solid-foreground: #ffffff;
+  --ring: #0066cc;
+  --destructive: #cf0018;
+  --destructive-foreground: #ffffff;
+  --destructive-solid: #cf0018;
+  --destructive-solid-foreground: #ffffff;
+  --success: #1f8a3b;
+  --warning: #a85b00;
+  --search: #c93400;
+  /* 人物性别标识：♂ 天蓝 / ♀ 粉红 */
+  --gender-male: #0a84ff;
+  --gender-female: #ff2d55;
+
+  /* 画布元素 */
+  --node-bg: #ffffff;
+  --node-border: rgb(60 60 67 / 0.1);
+  --edge: #a2a7b2;
+  --edge-strong: #6f7582;
+  --canvas-selection: rgb(0 102 204 / 0.14);
+
+  /* 阴影层级 */
+  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.05), 0 4px 12px rgb(16 24 40 / 0.06);
+  --shadow-2: 0 2px 6px rgb(16 24 40 / 0.07), 0 10px 28px rgb(16 24 40 / 0.11);
+  --shadow-3: 0 12px 40px rgb(16 24 40 / 0.16), 0 2px 8px rgb(16 24 40 / 0.06);
+  --shadow-overlay: 0 24px 80px rgb(16 24 40 / 0.22), 0 4px 16px rgb(16 24 40 / 0.08);
+
+  /* shadcn 兼容 token */
+  --card: #ffffff;
+  --card-foreground: #1c1c1e;
+  --popover: #ffffff;
+  --popover-foreground: #1c1c1e;
+  --muted: #ececf1;
+  --muted-foreground: #5e5e64;
+  --secondary: #ececf1;
+  --secondary-foreground: #2c2c2e;
+  --accent: #ececf1;
+  --accent-foreground: #1c1c1e;
+  --border: rgb(60 60 67 / 0.12);
+  --input: rgb(118 118 128 / 0.16);
+
+  --radius: 12px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0b0b0f;
+  --foreground: #f2f2f7;
+  --canvas: #08080a;
+  --surface: #1c1c1e;
+  --surface-foreground: #f2f2f7;
+  --material: rgb(28 28 30 / 0.72);
+  --material-strong: rgb(28 28 30 / 0.88);
+  --material-overlay: rgb(28 28 30 / 0.6);
+  --dot: rgb(255 255 255 / 0.1);
+  --fill: rgb(120 120 128 / 0.22);
+  --fill-hover: rgb(120 120 128 / 0.3);
+  --separator: rgb(84 84 88 / 0.5);
+
+  --primary: #4da3ff;
+  --primary-foreground: #0b0b0f;
+  --primary-solid: #0a6ad8;
+  --primary-solid-foreground: #ffffff;
+  --ring: #4da3ff;
+  --destructive: #ff6961;
+  --destructive-foreground: #0b0b0f;
+  --destructive-solid: #b3261e;
+  --destructive-solid-foreground: #ffffff;
+  --success: #30d158;
+  --warning: #ffd60a;
+  --search: #ffd60a;
+  --gender-male: #64b5ff;
+  --gender-female: #ff6482;
+
+  --node-bg: #1c1c1e;
+  --node-border: rgb(255 255 255 / 0.09);
+  --edge: #5c5c64;
+  --edge-strong: #93939b;
+  --canvas-selection: rgb(77 163 255 / 0.2);
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 14px rgb(0 0 0 / 0.32);
+  --shadow-2: 0 2px 8px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.42);
+  --shadow-3: 0 16px 48px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.35);
+  --shadow-overlay: 0 28px 90px rgb(0 0 0 / 0.65), 0 4px 20px rgb(0 0 0 / 0.4);
+
+  --card: #1c1c1e;
+  --card-foreground: #f2f2f7;
+  --popover: #1c1c1e;
+  --popover-foreground: #f2f2f7;
+  --muted: #232326;
+  --muted-foreground: #a1a1a8;
+  --secondary: #2c2c2e;
+  --secondary-foreground: #f2f2f7;
+  --accent: #2c2c2e;
+  --accent-foreground: #f2f2f7;
+  --border: rgb(84 84 88 / 0.5);
+  --input: rgb(120 120 128 / 0.3);
+}
+
+@theme inline {
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-solid: var(--primary-solid);
+  --color-primary-solid-foreground: var(--primary-solid-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-solid: var(--destructive-solid);
+  --color-destructive-solid-foreground: var(--destructive-solid-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-search: var(--search);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+  --color-node: var(--node-bg);
+  --color-node-border: var(--node-border);
+
+  --radius-xs: 7px;
+  --radius-sm: 9px;
+  --radius-md: 11px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+
+  --shadow-card: var(--shadow-1);
+  --shadow-float: var(--shadow-2);
+  --shadow-pop: var(--shadow-3);
+  --shadow-dialog: var(--shadow-overlay);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /*
+   * 键盘焦点统一可见。使用 !important 覆盖各组件的 outline-none；
+   * input / textarea 不在此列，它们用自带的 focus ring。
+   */
+  :where(button, a, [role='button'], [tabindex]):focus-visible {
+    outline: 2px solid var(--ring) !important;
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 32%, transparent) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--muted-foreground) 32%, transparent);
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* 固定界面层的毛玻璃材质；画布节点不使用，避免逐节点模糊 */
+  .nm-material {
+    background-color: var(--material);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+  }
+
+  .nm-material-strong {
+    background-color: var(--material-strong);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    backdrop-filter: blur(26px) saturate(180%);
+  }
+
+  /* 人物卡片：iOS 卡片质感；颜色由 --node-accent 注入 */
+  .nm-person-node {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--node-border);
+    border-radius: 14px;
+    background: var(--node-bg);
+    padding: 0 12px;
+    box-shadow: var(--shadow-1);
+    transition:
+      box-shadow 180ms ease,
+      border-color 180ms ease,
+      opacity 180ms ease;
+  }
+
+  .nm-person-node:hover {
+    border-color: color-mix(in oklab, var(--node-border) 40%, var(--foreground) 60%);
+    box-shadow: var(--shadow-2);
+  }
+
+  .nm-person-node[data-selected='true'] {
+    border-color: var(--primary);
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--primary) 30%, transparent),
+      var(--shadow-2);
+  }
+
+  .nm-person-node[data-highlighted='true'] {
+    border-color: var(--search);
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--search) 55%, transparent),
+      var(--shadow-2);
+  }
+
+  .nm-person-node[data-dimmed='true'] {
+    opacity: 0.32;
+  }
+
+  .nm-person-dot {
+    height: 8px;
+    width: 8px;
+    flex: none;
+    border-radius: 9999px;
+    background: var(--node-accent, var(--muted-foreground));
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--node-accent, #8e8e93) 16%, transparent);
+  }
+
+  .nm-edge-label {
+    background: color-mix(in oklab, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .nm-canvas-chip {
+    border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+    background: var(--material-strong);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    box-shadow: var(--shadow-1);
+  }
+
+  /* React Flow 关系线：端点圆点与线宽统一交给组件控制，这里只做过渡 */
+  .react-flow__edge-path {
+    transition:
+      stroke 160ms ease,
+      stroke-width 160ms ease;
+  }
+
+  .react-flow__handle {
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      opacity 160ms ease;
+    /* 端点圆点只作为「拖拽建关系」的入口；悬停卡片时出现，连线本身接在最近的边上 */
+    opacity: 0;
+  }
+
+  .react-flow__node:hover .react-flow__handle,
+  .react-flow__handle:hover {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+
+  .react-flow__handle.connectingfrom,
+  .react-flow__handle.connectingto {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+
+  /*
+   * 关系标签始终显示在节点之上：跨越多行的关系线会经过中间节点，
+   * 标签不能被节点盖住。
+   */
+  .react-flow__edgelabel-renderer {
+    z-index: 5;
+  }
+
+  /* React Flow 是 MIT 许可，允许隐藏署名；界面改为 Freeform 风格后不再显示 */
+  .react-flow__attribution {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nm-material,
+  .nm-material-strong,
+  .nm-canvas-chip,
+  .nm-edge-label {
+    background-color: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .nm-person-node {
+    border-color: var(--foreground);
+  }
+
+  .nm-material,
+  .nm-material-strong,
+  .nm-canvas-chip {
+    background-color: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
