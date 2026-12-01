@@ -31,7 +31,7 @@ export interface ViewState {
 }
 
 /** 一个项目在内存与存储中的完整业务数据（不含文件元信息） */
-export interface NovelMapProject {
+export interface CastWeaveProject {
   project: Project
   groups: Group[]
   persons: Person[]
@@ -41,17 +41,17 @@ export interface NovelMapProject {
 }
 
 export type ProjectData = Pick<
-  NovelMapProject,
+  CastWeaveProject,
   'project' | 'groups' | 'persons' | 'relations' | 'layouts'
 >
 
-export interface ProjectFile extends NovelMapProject {
+export interface ProjectFile extends CastWeaveProject {
   schemaVersion: number
   exportedAt: string
 }
 
 export type ParseFailure = { ok: false; errors: string[] }
-export type ParseResult = { ok: true; value: NovelMapProject } | ParseFailure
+export type ParseResult = { ok: true; value: CastWeaveProject } | ParseFailure
 
 const GROUP_TYPES: GroupType[] = ['family', 'org', 'school', 'other']
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/i
@@ -71,7 +71,7 @@ export const MIGRATIONS: Record<number, Migration> = {
 }
 
 /** 生成导出文件；schemaVersion 以当前版本为准，project 内的字段同步 */
-export function toProjectFile(snapshot: NovelMapProject, exportedAt = new Date()): ProjectFile {
+export function toProjectFile(snapshot: CastWeaveProject, exportedAt = new Date()): ProjectFile {
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     exportedAt: exportedAt.toISOString(),
@@ -80,7 +80,7 @@ export function toProjectFile(snapshot: NovelMapProject, exportedAt = new Date()
   }
 }
 
-export function serializeProjectFile(snapshot: NovelMapProject, exportedAt = new Date()): string {
+export function serializeProjectFile(snapshot: CastWeaveProject, exportedAt = new Date()): string {
   return JSON.stringify(toProjectFile(snapshot, exportedAt), null, 2)
 }
 

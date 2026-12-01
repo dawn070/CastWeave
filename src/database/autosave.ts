@@ -12,7 +12,7 @@ import {
   CURRENT_SCHEMA_VERSION,
   toProjectFile,
   validateProjectFile,
-  type NovelMapProject,
+  type CastWeaveProject,
 } from '@/lib/project-file'
 import { applySnapshot, currentSnapshot } from '@/services/project-snapshot'
 import { usePersistenceStore } from '@/stores/persistence-store'
@@ -203,7 +203,7 @@ function clearTimer(): void {
 }
 
 /** 串行写入：拖动、连续编辑不会并发打乱保存顺序 */
-function persist(snapshot: NovelMapProject): Promise<void> {
+function persist(snapshot: CastWeaveProject): Promise<void> {
   if (storageUnavailable) return Promise.resolve()
   // 先同步写日志（关闭页面时也能保住这一次修改），再排进异步写入队列
   const version = writeJournal(snapshot)
@@ -227,7 +227,7 @@ function persist(snapshot: NovelMapProject): Promise<void> {
 }
 
 /** 返回本次日志的版本号；跳过大项目或存储不可用时返回 null */
-function writeJournal(snapshot: NovelMapProject): number | null {
+function writeJournal(snapshot: CastWeaveProject): number | null {
   try {
     const text = JSON.stringify({
       savedAt: Date.now(),

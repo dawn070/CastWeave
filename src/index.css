@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * NovelMap 设计 token（阶段 6）
+ * CastWeave 设计 token（阶段 6）
  *
  * 参照 Freeform 的 iPad 生产力风：浅色 + 深色两套，
  * 材质只用于固定界面层（顶栏 / 左栏 / 浮动 inspector / 浮动工具栏），

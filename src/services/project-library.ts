@@ -11,7 +11,7 @@ import { createId } from '@/lib/id'
 import {
   CURRENT_SCHEMA_VERSION,
   validateProjectFile,
-  type NovelMapProject,
+  type CastWeaveProject,
 } from '@/lib/project-file'
 import { applySnapshot, currentSnapshot } from '@/services/project-snapshot'
 import { useProjectStore } from '@/stores/project-store'
@@ -58,7 +58,7 @@ export async function listProjectSummaries(): Promise<ProjectSummary[]> {
     .sort((first, second) => second.updatedAt.localeCompare(first.updatedAt))
 }
 
-export function emptyProjectSnapshot(name: string): NovelMapProject {
+export function emptyProjectSnapshot(name: string): CastWeaveProject {
   const now = new Date().toISOString()
   return {
     project: {
@@ -181,7 +181,7 @@ export async function deleteProject(id: string): Promise<ProjectActionResult> {
  * 导入并替换当前项目：沿用 JSON 里的项目 ID。
  * 旧项目的存储行在导入成功后再删除，导入失败不会丢数据。
  */
-export async function replaceCurrentProject(snapshot: NovelMapProject): Promise<void> {
+export async function replaceCurrentProject(snapshot: CastWeaveProject): Promise<void> {
   const previousId = useProjectStore.getState().project.id
   const importedId = snapshot.project.id
 

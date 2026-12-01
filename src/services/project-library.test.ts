@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { flushSave, stopPersistence } from '@/database/autosave'
-import { novelMapDb } from '@/database/db'
+import { castweaveDb } from '@/database/db'
 import {
   listBackups,
   listStoredProjects,
@@ -24,8 +24,8 @@ beforeEach(async () => {
   resetStores()
   stopPersistence()
   localStorage.clear()
-  await novelMapDb.projects.clear()
-  await novelMapDb.backups.clear()
+  await castweaveDb.projects.clear()
+  await castweaveDb.backups.clear()
 })
 
 describe('项目管理', () => {

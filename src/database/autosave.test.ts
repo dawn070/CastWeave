@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { writeActiveProjectId } from '@/database/active-project'
 import { flushSave, startPersistence, stopPersistence } from '@/database/autosave'
-import { novelMapDb, type StoredProject } from '@/database/db'
+import { castweaveDb, type StoredProject } from '@/database/db'
 import { listBackups, loadStoredProject, saveStoredProject } from '@/database/project-repository'
 import { mockProject } from '@/data/mock-data'
 import { toProjectFile } from '@/lib/project-file'
@@ -19,8 +19,8 @@ beforeEach(async () => {
   resetStores()
   stopPersistence()
   localStorage.clear()
-  await novelMapDb.projects.clear()
-  await novelMapDb.backups.clear()
+  await castweaveDb.projects.clear()
+  await castweaveDb.backups.clear()
   usePersistenceStore.setState({ status: 'loading', lastSavedAt: null })
 })
 
@@ -113,7 +113,7 @@ describe('启动与恢复', () => {
       layouts: [],
       viewState: { viewport: null, collapsedGroupIds: [] },
     } as StoredProject
-    await novelMapDb.projects.put(broken)
+    await castweaveDb.projects.put(broken)
 
     await startPersistence()
 

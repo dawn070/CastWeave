@@ -14,7 +14,7 @@ vi.mock('@/database/project-repository', async (importOriginal) => {
 })
 
 import { startPersistence, stopPersistence } from '@/database/autosave'
-import { novelMapDb } from '@/database/db'
+import { castweaveDb } from '@/database/db'
 import { usePersistenceStore } from '@/stores/persistence-store'
 import { useProjectStore } from '@/stores/project-store'
 import { resetStores } from '@/test/reset-stores'
@@ -23,7 +23,7 @@ beforeEach(async () => {
   resetStores()
   stopPersistence()
   localStorage.clear()
-  await novelMapDb.projects.clear()
+  await castweaveDb.projects.clear()
   usePersistenceStore.setState({ status: 'loading', lastSavedAt: null })
 })
 
@@ -42,6 +42,6 @@ describe('读取失败保护', () => {
     await new Promise((resolve) => setTimeout(resolve, 800))
 
     expect(usePersistenceStore.getState().status).toBe('load-error')
-    await expect(novelMapDb.projects.count()).resolves.toBe(0)
+    await expect(castweaveDb.projects.count()).resolves.toBe(0)
   })
 })

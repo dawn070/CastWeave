@@ -6,6 +6,7 @@
 - **测试报告**：[`docs/testing/phase-7-test-report.md`](../testing/phase-7-test-report.md)
 - **部署说明**：[`docs/deployment.md`](../deployment.md)
 - **用户说明**：[`docs/user-guide.md`](../user-guide.md)
+- **更名**：项目于 2026-12-01 19:55 由 NovelMap 更名为 CastWeave；本日志保留阶段执行时的原名。
 
 ---
 

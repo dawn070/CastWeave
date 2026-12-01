@@ -133,7 +133,7 @@ export function KeyboardShortcuts() {
           useUiStore.getState().clearAfterDelete()
           toast.success('已撤回上一步操作')
         } else {
-          toast.message('没有可撤回的操作', { id: 'novelmap-undo-empty' })
+          toast.message('没有可撤回的操作', { id: 'castweave-undo-empty' })
         }
         return
       }

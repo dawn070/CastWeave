@@ -16,7 +16,7 @@ export function downloadBlob(blob: Blob, filename: string): void {
 
 /** 文件名里的项目名可能含路径字符，统一替换成短横线 */
 export function safeFilePart(value: string): string {
-  return value.trim().replace(/[\\/:*?"<>|\s]+/g, '-') || 'novelmap'
+  return value.trim().replace(/[\\/:*?"<>|\s]+/g, '-') || 'castweave'
 }
 
 /** 本地时间戳：20261129-1542 */

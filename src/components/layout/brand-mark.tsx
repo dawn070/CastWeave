@@ -1,10 +1,10 @@
 /**
  * 应用字标图形：圆角方形底 + 三个人物节点与连线。
- * 与 public/favicon.svg、public/novelmap-mark.svg 同一造型，仅尺寸不同。
+ * 与 public/favicon.svg、public/castweave-mark.svg 同一造型，仅尺寸不同。
  */
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" role="img" aria-label="NovelMap" className={className}>
+    <svg viewBox="0 0 32 32" role="img" aria-label="CastWeave" className={className}>
       <defs>
         <linearGradient id="nm-brand-gradient" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#4da3ff" />

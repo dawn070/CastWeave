@@ -6,10 +6,10 @@ import {
   serializeProjectFile,
   toProjectFile,
   validateProjectFile,
-  type NovelMapProject,
+  type CastWeaveProject,
 } from '@/lib/project-file'
 
-function sample(): NovelMapProject {
+function sample(): CastWeaveProject {
   return {
     project: {
       id: 'project_001',

@@ -52,7 +52,7 @@ export function GraphExportActions({ disabled = false }: { disabled?: boolean })
         },
         { theme, fontDataUrl: fontModule?.default },
       )
-      const base = `novelmap-${safeFilePart(state.project.name)}-${fileStamp()}-${theme}`
+      const base = `castweave-${safeFilePart(state.project.name)}-${fileStamp()}-${theme}`
 
       if (format === 'svg') {
         downloadBlob(new Blob([result.svg], { type: 'image/svg+xml;charset=utf-8' }), `${base}.svg`)

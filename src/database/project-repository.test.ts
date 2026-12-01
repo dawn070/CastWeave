@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { novelMapDb } from '@/database/db'
+import { castweaveDb } from '@/database/db'
 import {
   BACKUP_LIMIT,
   deleteStoredProject,
@@ -14,9 +14,9 @@ import {
   saveStoredProject,
 } from '@/database/project-repository'
 import { mockGroups, mockPersons, mockProject, mockRelations } from '@/data/mock-data'
-import type { NovelMapProject } from '@/lib/project-file'
+import type { CastWeaveProject } from '@/lib/project-file'
 
-function snapshot(projectId = mockProject.id, name = mockProject.name): NovelMapProject {
+function snapshot(projectId = mockProject.id, name = mockProject.name): CastWeaveProject {
   return {
     project: { ...mockProject, id: projectId, name },
     groups: mockGroups.map((group) => ({ ...group, projectId })),
@@ -28,8 +28,8 @@ function snapshot(projectId = mockProject.id, name = mockProject.name): NovelMap
 }
 
 beforeEach(async () => {
-  await novelMapDb.projects.clear()
-  await novelMapDb.backups.clear()
+  await castweaveDb.projects.clear()
+  await castweaveDb.backups.clear()
 })
 
 describe('项目仓库', () => {

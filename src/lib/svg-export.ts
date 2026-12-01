@@ -97,7 +97,7 @@ const LABEL_FONT_SIZE = 10
 /** 关系箭头尺寸（SVG 用户单位）；与画布 11px 的观感对齐 */
 const ARROW_MARKER_SIZE = 9
 const FONT_FAMILY =
-  "'NovelMap Inter', 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+  "'CastWeave Inter', 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
 
 export interface GraphExportInput {
   project: Project
@@ -202,7 +202,7 @@ export function buildGraphSvg(input: GraphExportInput, options: GraphExportOptio
 }
 
 function renderFontFace(fontDataUrl: string): string {
-  return `<style>@font-face{font-family:'NovelMap Inter';src:url(${fontDataUrl}) format('woff2');font-weight:100 900;font-style:normal;font-display:block;}</style>`
+  return `<style>@font-face{font-family:'CastWeave Inter';src:url(${fontDataUrl}) format('woff2');font-weight:100 900;font-style:normal;font-display:block;}</style>`
 }
 
 function renderDefs(palette: ExportPalette): string {

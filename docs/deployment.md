@@ -1,6 +1,6 @@
 # 部署说明
 
-NovelMap 是纯前端应用：构建产物是一组静态文件，运行时不依赖后端服务。
+CastWeave 是纯前端应用：构建产物是一组静态文件，运行时不依赖后端服务。
 用户数据保存在**浏览器本地**（IndexedDB），因此不存在服务器数据库，也不需要账号系统。
 
 - 构建：`npm run build`，产物在 `dist/`
@@ -32,7 +32,7 @@ npm run preview
 把 `dist/` 内的**全部文件**上传到站点根目录（或子目录）即可。因为资源引用是相对路径：
 
 - 根路径部署：`https://example.com/`
-- 子路径部署：`https://example.com/novelmap/`（不需要改构建参数）
+- 子路径部署：`https://example.com/castweave/`（不需要改构建参数）
 
 要求：
 
@@ -54,12 +54,12 @@ npm run preview
 # 1. 构建
 npm ci && npm run build
 
-# 2. 上传 dist/ 内容到服务器，例如 /var/www/novelmap
-sudo rsync -av --delete dist/ /var/www/novelmap/
+# 2. 上传 dist/ 内容到服务器，例如 /var/www/castweave
+sudo rsync -av --delete dist/ /var/www/castweave/
 
 # 3. 安装站点配置
-sudo cp deploy/nginx.conf /etc/nginx/conf.d/novelmap.conf
-# 如使用上面的目录，把 root 改为 /var/www/novelmap
+sudo cp deploy/nginx.conf /etc/nginx/conf.d/castweave.conf
+# 如使用上面的目录，把 root 改为 /var/www/castweave
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
@@ -79,8 +79,8 @@ sudo nginx -t && sudo systemctl reload nginx
 ## 4. Docker
 
 ```bash
-docker build -f deploy/Dockerfile -t novelmap:latest .
-docker run --rm -p 8080:80 novelmap:latest
+docker build -f deploy/Dockerfile -t castweave:latest .
+docker run --rm -p 8080:80 castweave:latest
 # 打开 http://localhost:8080
 ```
 

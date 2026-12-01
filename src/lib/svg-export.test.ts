@@ -126,9 +126,9 @@ describe('SVG 导出', () => {
       fontDataUrl: 'data:font/woff2;base64,AAAA',
     })
 
-    expect(svg).toContain("font-family:'NovelMap Inter'")
+    expect(svg).toContain("font-family:'CastWeave Inter'")
     expect(svg).toContain('data:font/woff2;base64,AAAA')
-    expect(svg).toContain("'NovelMap Inter'")
+    expect(svg).toContain("'CastWeave Inter'")
   })
 
   it('不包含折叠卡片等编辑态内容，始终画出完整图谱', () => {

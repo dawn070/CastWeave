@@ -1,4 +1,4 @@
-# NovelMap 技术选型决策
+# CastWeave 技术选型决策
 
 - **决策日期**：2026-11-25
 - **对应任务书章节**：第三章 3.4
@@ -45,7 +45,7 @@
 
 ### 1.2 为什么不是另外两个
 
-- **Cytoscape**：渲染与分组最成熟，是**首选的备选方案**。落选原因只有一个：NovelMap 是「录入型编辑器」，
+- **Cytoscape**：渲染与分组最成熟，是**首选的备选方案**。落选原因只有一个：CastWeave 是「录入型编辑器」，
   大量交互是表单、内联编辑、拖拽连线、右键菜单，这些在 HTML 层做最省事；在 Cytoscape 里做同样的事需要
   在 canvas 上模拟。如果未来节点数增长到 500+ 或「导出/性能」成为首要矛盾，切到 Cytoscape 是合理退路，
   数据模型与布局策略可以原样复用。
@@ -235,8 +235,8 @@ src/database/*   ← 唯一允许访问持久化的层，暴露 ProjectRepositor
 ```ts
 interface ProjectRepository {
   listProjects(): Promise<ProjectSummary[]>
-  loadProject(id: string): Promise<NovelMapProject>
-  saveProject(project: NovelMapProject): Promise<void>
+  loadProject(id: string): Promise<CastWeaveProject>
+  saveProject(project: CastWeaveProject): Promise<void>
   deleteProject(id: string): Promise<void>
   exportProject(id: string): Promise<Blob>   // JSON
   importProject(json: string): Promise<ProjectSummary>
@@ -257,7 +257,7 @@ interface ProjectRepository {
 | 与 Web 前端复用 | 直接复用 | 直接复用 |
 | 维护成本 | 需要 Rust 工具链 | 纯 JS，团队更熟 |
 
-**倾向 Tauri**：NovelMap 只需要「本地文件 + SQLite + 窗口」，不需要 Node 原生模块；体积与内存优势明显。
+**倾向 Tauri**：CastWeave 只需要「本地文件 + SQLite + 窗口」，不需要 Node 原生模块；体积与内存优势明显。
 若 Phase 8 发现 SQLite 迁移或文件监听有阻塞，再评估 Electron。**这个决定不影响 Phase 1–7 的任何代码结构**。
 
 ---
@@ -275,7 +275,7 @@ interface ProjectRepository {
 **阶段 5 已按此实现**（`src/lib/svg-export.ts` / `image-export.ts`）：
 
 ```
-NovelMapProject（含 NodeLayout）
+CastWeaveProject（含 NodeLayout）
    ├─→ 生成 SVG：节点 = <rect> + <text>，关系 = <path> + <text>，群体 = 虚线 <rect>
    └─→ 生成 PNG：SVG → Blob → Image → canvas.drawImage → toBlob（2 倍像素比）
 ```

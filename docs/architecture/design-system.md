@@ -1,4 +1,4 @@
-# NovelMap 设计系统（阶段 6）
+# CastWeave 设计系统（阶段 6）
 
 > 参照 **Freeform（iPad 生产力风）**：大画布优先、浮动工具、克制的半透明材质、iOS 卡片感。
 > 本文是界面视觉与控件的单一说明来源；实现位于 `src/index.css`（token 与材质）、
@@ -206,7 +206,7 @@ React Flow 的归属链接已隐藏（MIT 许可允许，界面统一为 Freefor
 - 内嵌 Inter 拉丁子集（`?inline`，约 48 KB → base64 64 KB），保证拉丁字母与数字在
   PNG 光栅化与独立 SVG 打开时仍是 Inter；中文回落到系统字体。
 - 导出生成器与字体数据按需加载（独立 chunk），不进入首屏主包。
-- 文件命名：`novelmap-<项目名>-<时间戳>-<light|dark>.<svg|png>`；PNG 为 2 倍像素比。
+- 文件命名：`castweave-<项目名>-<时间戳>-<light|dark>.<svg|png>`；PNG 为 2 倍像素比。
 
 示例文件：`docs/projects/youkilledwho-graph-light.svg/.png`、`youkilledwho-graph-dark.svg/.png`。
 

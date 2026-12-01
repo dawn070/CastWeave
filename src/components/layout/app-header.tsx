@@ -11,7 +11,9 @@ export function AppHeader() {
     <header className="nm-material relative z-30 flex h-14 shrink-0 items-center gap-3 border-b border-border/70 px-4">
       <BrandMark className="size-7 shrink-0 rounded-[8px] shadow-sm" />
       <div className="flex min-w-0 items-baseline gap-2">
-        <span className="text-[15px] leading-none font-semibold tracking-[-0.015em]">NovelMap</span>
+        <span className="text-[15px] leading-none font-semibold tracking-[-0.015em]">
+          CastWeave
+        </span>
         <span className="hidden text-[11px] text-muted-foreground sm:inline">人物关系图</span>
       </div>
       <div className="mx-1 h-5 w-px shrink-0 bg-border" aria-hidden="true" />

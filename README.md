@@ -1,8 +1,11 @@
-# NovelMap · 小说人物关系管理与可视化
+# CastWeave · 小说人物关系管理与可视化
 
 手动录入型的小说人物关系管理工具：维护人物、群体和关系数据，系统自动生成关系图，用户可手动调整布局。
 
-![NovelMap 界面](./docs/development-log/phase-6-1440x900-light.png)
+> 项目原名 **NovelMap**，2026-12-01 更名为 **CastWeave**。内部 IndexedDB 数据库与
+> `localStorage['novelmap:*']` 键沿用旧名，以兼容已有本地数据；只改变显示名与应用名。
+
+![CastWeave 界面](./docs/development-log/castweave-hero-1440x900.png)
 
 > 当前进度：**阶段 7（完整测试、体验优化与 Web 发布）已验收通过**（2026-12-01 19:34）。
 > 阶段 0（竞品调研 + 技术预研）、阶段 1（工程与静态界面）、阶段 2（人物与群体）、
@@ -95,7 +98,7 @@ npm run format     # Prettier 格式化
 
 ```text
 .
-├── NovelMap-开发任务书.md        # 需求与分阶段计划（V1.1）
+├── CastWeave-开发任务书.md        # 需求与分阶段计划（V1.1）
 ├── components.json               # shadcn CLI 配置
 ├── package.json                  # dev / build / test / test:e2e / typecheck / lint / format
 ├── vite.config.ts                # React + Tailwind 插件、@ 别名、分包、Vitest

@@ -15,7 +15,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { saveBackup } from '@/database/project-repository'
 import { downloadBlob, fileStamp, safeFilePart } from '@/lib/download'
-import { parseProjectFile, serializeProjectFile, type NovelMapProject } from '@/lib/project-file'
+import { parseProjectFile, serializeProjectFile, type CastWeaveProject } from '@/lib/project-file'
 import { replaceCurrentProject } from '@/services/project-library'
 import { currentSnapshot } from '@/services/project-snapshot'
 import { usePersistenceStore } from '@/stores/persistence-store'
@@ -26,7 +26,7 @@ const MAX_REPORTED_ERRORS = 8
 
 interface PendingImport {
   fileName: string
-  snapshot: NovelMapProject
+  snapshot: CastWeaveProject
 }
 
 interface ImportFailure {
@@ -49,7 +49,7 @@ export function DataActions() {
 
   const handleExport = () => {
     const text = serializeProjectFile(currentSnapshot())
-    const name = `novelmap-${safeFilePart(project.name)}-${fileStamp()}.json`
+    const name = `castweave-${safeFilePart(project.name)}-${fileStamp()}.json`
     downloadBlob(new Blob([text], { type: 'application/json;charset=utf-8' }), name)
     toast.success('已导出 JSON 备份')
   }
