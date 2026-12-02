@@ -29,8 +29,8 @@
 
 </details>
 
-> <strong>项目进度 · 阶段 8 待验收</strong><br/>
-> 阶段 0–7 均已验收。阶段 8（桌面端扩展）已完成实现与验证：Tauri 2、Windows 安装包、`.castweave` 文件关联，等待验收。<br/>
+> <strong>项目进度 · 阶段 8 已验收</strong><br/>
+> 阶段 0–8 全部完成并通过验收（2026-12-02）。首版到此收官，后续维护另行启动。<br/>
 > 查看详细记录：[项目进展记录](./docs/progress.md)。
 
 ---
@@ -63,9 +63,10 @@ npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 
 ## Windows 桌面版
 
-从 [GitHub Releases](https://github.com/dawn070/CastWeave/releases) 下载最新的
-`CastWeave_x.y.z_x64-setup.exe`，双击安装。安装包目前**未做代码签名**，Windows 可能先弹出
-「Windows 已保护你的电脑 / 发布者未知」。
+当前版本 **v0.1.1**（2026-12-02 发布）。从
+[GitHub Releases](https://github.com/dawn070/CastWeave/releases/latest) 下载
+`CastWeave_0.1.1_x64-setup.exe` 和 `SHA256SUMS.txt`，双击安装。安装包目前**未做代码签名**，
+Windows 可能先弹出「Windows 已保护你的电脑 / 发布者未知」。
 
 **当前未签名版本在部分电脑上需要以管理员身份运行：**
 
@@ -76,8 +77,14 @@ npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 
 安装目录为 `%LOCALAPPDATA%\CastWeave`，数据保存在 `%LOCALAPPDATA%\com.castweave.app`，
 卸载不会删除数据；备份与迁移见 [`docs/desktop.md`](./docs/desktop.md)。
+下载后可校验：
 
-## 当前功能（阶段 8）
+```powershell
+Get-FileHash .\CastWeave_0.1.1_x64-setup.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+```
+
+## 当前功能（首版 · 阶段 8 已验收）
 
 - **桌面端（Windows）**：Tauri 2 安装包（约 3.12 MiB），复用同一套前端与 IndexedDB 数据；
   原生「打开 / 另存为」对话框，`.castweave` 文件关联（双击打开、单实例转交）。
@@ -133,6 +140,8 @@ npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 | 图谱 | React Flow（`@xyflow/react`） | 13.0 |
 | 自动布局 | ELK（`elkjs`，动态 import，`stress`） | 0.12 |
 | 持久化 | Dexie / IndexedDB | 4.4 |
+| 桌面端 | Tauri 2（`@tauri-apps/api` / CLI）、NSIS 安装包 | 2.13 |
+| 桌面文件 | Tauri `plugin-dialog` + 自定义 Rust 命令（不开放 fs 插件） | 2.9 |
 | UI | shadcn 约定 + Radix 原语（Dialog / AlertDialog / Select / Popover / Switch / Label）、Sonner | — |
 | 测试 | Vitest + Testing Library + jsdom + fake-indexeddb | 5.1 / 16.3 / 31 / 6.2 |
 | E2E | Playwright（使用本机 Chrome / Edge，不下载浏览器） | 1.65 |
@@ -149,7 +158,7 @@ npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 .
 ├── CastWeave-开发任务书.md        # 需求与分阶段计划（V1.1）
 ├── components.json               # shadcn CLI 配置
-├── package.json                  # dev / build / test / test:e2e / typecheck / lint / format
+├── package.json                  # dev / build / test / desktop / release:* 脚本
 ├── vite.config.ts                # React + Tailwind 插件、@ 别名、分包、Vitest
 ├── playwright.config.ts          # E2E：本机 Chrome、先构建再预览
 ├── tsconfig.json                 # 严格模式 + 路径别名（含 e2e）
@@ -170,19 +179,24 @@ npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 │   ├── data/mock-data.ts         # 初始示例数据（关系初始为空）
 │   ├── lib/                      # id / drafts / validation / relations / graph-layout /
 │   │                             #   auto-layout / layout-elk / node-placement / person-query /
-│   │                             #   project-file / group-palette / svg-export / image-export / download
+│   │                             #   project-file / group-palette / svg-export / image-export /
+│   │                             #   download / desktop（Tauri 桥接）
 │   ├── stores/                   # project-store、ui-store、persistence-store、theme-store
 │   ├── test/                     # Vitest setup、store 重置、30/5/40 验收数据
 │   ├── types/models.ts           # Project / Person / Group / Relation / NodeLayout
 │   ├── index.css                 # 设计 token、材质、画布元素、可访问性
 │   └── main.tsx                  # 先恢复本地数据再挂载
 ├── e2e/                          # Playwright：验收流程、真实关闭重开、Edge 冒烟、公共操作
+├── scripts/                      # 桌面冒烟、Windows 签名包装、Release SHA256
+├── src-tauri/                    # Tauri 2 工程：窗口、单实例、文件关联、NSIS 钩子、图标
 ├── deploy/                       # Nginx / Docker 静态部署配置
 ├── public/                       # favicon、应用图标、字标
 ├── docs/
 │   ├── progress.md               # 项目进展（唯一进度来源）
 │   ├── user-guide.md             # 用户使用说明
 │   ├── deployment.md             # 构建、静态托管、Nginx、Docker、子路径
+│   ├── desktop.md                # 桌面端安装、数据目录、备份、升级与卸载
+│   ├── signing.md                # Windows 签名、SHA256、SignPath Foundation 流程
 │   ├── testing/
 │   │   └── phase-7-test-report.md # 阶段 7 测试报告
 │   ├── projects/
@@ -190,7 +204,7 @@ npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 │   ├── fixtures/
 │   │   └── large-project.json    # 30 人物 / 5 群体 / 40 关系导入验收数据
 │   ├── development-log/
-│   │   ├── phase-1.md … phase-7.md
+│   │   ├── phase-1.md … phase-8.md
 │   │   └── phase-{1..7}-*.png    # 布局、交互、导入导出、明暗主题、项目菜单截图
 │   ├── research/
 │   │   ├── competitor-research.md
@@ -203,7 +217,7 @@ npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 │       ├── data-model.md         # 实体、不变量、操作语义、持久化与版本
 │       └── data-backup.md        # 保存位置、备份方式、恢复流程、多标签页与迁移
 ├── spike/                        # 阶段 0 技术验证原型（独立依赖，不进生产）
-└── 小说人物关系.pdf / .pptx       # 用户提供的原始素材
+└── 小说人物关系.pdf / .pptx       # 第三方版权素材：仅本地保留，不入公开仓库
 ```
 
 ## 文档索引
@@ -213,6 +227,9 @@ npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 | [项目进展记录](./docs/progress.md) | 阶段目标、结果、时间节点、验收记录与变更日志 |
 | [用户使用说明](./docs/user-guide.md) | 项目、人物、群体、关系、画布、导入导出与常见问题 |
 | [部署说明](./docs/deployment.md) | 构建、静态托管、Nginx、Docker、缓存与子路径 |
+| [桌面端说明](./docs/desktop.md) | 安装、数据目录、备份、升级卸载、IndexedDB 取舍 |
+| [签名与发布校验](./docs/signing.md) | Windows 签名入口、SHA256、SignPath Foundation 流程 |
+| [阶段 8 日志](./docs/development-log/phase-8.md) | Tauri 2 桌面端、文件关联、安装包、安装/卸载/升级验证 |
 | [阶段 7 测试报告](./docs/testing/phase-7-test-report.md) | 验收场景、211 单测 / 7 E2E、性能前后对比、缺陷与限制 |
 | [阶段 7 日志](./docs/development-log/phase-7.md) | 多项目管理、布局缺陷修复、性能优化、部署与 E2E |
 | [设计系统](./docs/architecture/design-system.md) | token、控件、画布视觉、导出、可访问性检查清单 |
@@ -262,10 +279,13 @@ npm run typecheck && npm run lint && npm test && npm run build
 
 ## 下一步
 
-阶段 7（完整测试、体验优化与 Web 发布）已通过 211 个单元测试与 7 个 Playwright E2E，
-并已由用户验收通过（2026-12-01 19:34）。
+阶段 8（桌面端扩展）已于 **2026-12-02** 验收通过，阶段 0–8 首版全部收官。
 
-阶段 8（桌面端扩展）已完成实现与验证，等待验收：Tauri 2 + 复用 IndexedDB + 原生导入导出
-与 `.castweave` 文件关联。安装包位于
-`src-tauri/target/release/bundle/nsis/CastWeave_0.1.1_x64-setup.exe`（约 3.12 MiB），
-桌面端说明见 [`docs/desktop.md`](./docs/desktop.md)。
+项目暂时告一段落，后续维护需重新启动。可选的维护事项：
+
+- 代码签名：本地证书用 `npm run desktop:build:signed`；免费开源签名的完整流程见
+  [`docs/signing.md`](./docs/signing.md)（SignPath Foundation 暂未申请）。
+- 发布新版本：`v0.1.1` 已于 2026-12-02 发布（安装包 + `SHA256SUMS.txt`），
+  后续版本按 [项目进展记录](./docs/progress.md) 与 [`docs/signing.md`](./docs/signing.md)
+  中的流程构建、校验并发布。
+- Windows 10 实机验证与自动更新（当前均未做）。

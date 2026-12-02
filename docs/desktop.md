@@ -1,7 +1,7 @@
 # CastWeave 桌面端（Windows）
 
-> 阶段 8 交付。桌面端复用同一套 Web 前端与业务逻辑，只新增系统窗口、原生文件对话框、
-> 文件关联与安装包。产品行为与 Web 版一致。
+> 阶段 8 交付（2026-12-02 验收通过）。桌面端复用同一套 Web 前端与业务逻辑，只新增系统窗口、
+> 原生文件对话框、文件关联与安装包。产品行为与 Web 版一致。
 
 ## 1. 运行要求
 
@@ -13,7 +13,9 @@
 
 ## 2. 安装与启动
 
-1. 运行 `src-tauri/target/release/bundle/nsis/CastWeave_0.1.1_x64-setup.exe`。
+1. 从 [GitHub Releases](https://github.com/dawn070/CastWeave/releases/latest) 下载
+   `CastWeave_0.1.1_x64-setup.exe`（当前版本 v0.1.1）；本地构建的安装包位于
+   `src-tauri/target/release/bundle/nsis/`。
 2. 按向导完成安装；开始菜单与桌面快捷方式指向 CastWeave。
 3. 首次启动会创建窗口（默认 1440×900，最小 1280×800）。
 
