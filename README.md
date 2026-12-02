@@ -1,17 +1,39 @@
-# CastWeave · 小说人物关系管理与可视化
+<div align="center">
 
-手动录入型的小说人物关系管理工具：维护人物、群体和关系数据，系统自动生成关系图，用户可手动调整布局。
+# CastWeave
 
-> 项目原名 **NovelMap**，2026-12-01 更名为 **CastWeave**。内部 IndexedDB 数据库与
-> `localStorage['novelmap:*']` 键沿用旧名，以兼容已有本地数据；只改变显示名与应用名。
+### 让故事有脉络，让人物有联系。
 
-![CastWeave 界面](./docs/development-log/castweave-hero-1440x900.png)
+**Every Character Has a Story. Every Story Has a Connection.**
 
-> 当前进度：**阶段 7（完整测试、体验优化与 Web 发布）已验收通过**（2026-12-01 19:34）。
-> 阶段 0（竞品调研 + 技术预研）、阶段 1（工程与静态界面）、阶段 2（人物与群体）、
-> 阶段 3（人物关系与基础图谱）、阶段 4（自动布局与画布交互）、
-> 阶段 5（持久化与导入导出）、阶段 6（UI 美化与体验统一）均已验收。
-> 阶段 8 按用户决定**暂不启动**。详见 [项目进展记录](./docs/progress.md)。
+<p>
+  一款面向小说创作者的人物关系管理与可视化工具。<br/>
+  以人物、群体和关系为线索，将零散设定编织成清晰直观的故事关系图谱。
+</p>
+
+<img src="./img/CastWeave-README-banner-v2.png" alt="CastWeave — 小说人物关系可视化工作台" width="100%" />
+
+<p><strong>梳理人物，连接故事，编织属于你的世界。</strong></p>
+
+</div>
+
+---
+
+> **CastWeave 不只是人物关系图。**
+> 它帮助你持续整理人物档案、组织角色群体、梳理人物关系，并在可视化画布中自由探索故事世界。
+
+<details>
+<summary><strong>项目更名说明</strong></summary>
+
+项目原名 **NovelMap**，于 2026-12-01 更名为 **CastWeave**。为兼容已有本地数据，内部 IndexedDB 数据库与 `localStorage['novelmap:*']` 键沿用旧名；本次仅调整显示名称与应用名称。
+
+</details>
+
+> <strong>项目进度 · 阶段 7 已验收通过</strong><br/>
+> 完整测试、体验优化与 Web 发布阶段已于 **2026-12-01** 验收。阶段 0–7 均已完成；阶段 8 按用户决定暂不启动。<br/>
+> 查看详细记录：[项目进展记录](./docs/progress.md)。
+
+---
 
 ## 快速开始
 
