@@ -14,6 +14,17 @@ export function downloadBlob(blob: Blob, filename: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
+/**
+ * 保存文件：桌面端弹出系统「另存为」，Web 端沿用浏览器下载。
+ * 返回 false 表示用户在桌面端取消了保存。
+ */
+export async function saveBlob(blob: Blob, filename: string): Promise<boolean> {
+  const desktop = await import('@/lib/desktop')
+  if (desktop.isDesktop()) return desktop.saveBlobNative(blob, filename)
+  downloadBlob(blob, filename)
+  return true
+}
+
 /** 文件名里的项目名可能含路径字符，统一替换成短横线 */
 export function safeFilePart(value: string): string {
   return value.trim().replace(/[\\/:*?"<>|\s]+/g, '-') || 'castweave'

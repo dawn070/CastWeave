@@ -17,7 +17,7 @@
 | 坐标保存 | `NodeLayout` 存**画布绝对坐标 + pinned**，与人物数据分离 | 见 §4 |
 | 避免全图重排 | 增量放置 + 只对显式操作重排 + pinned 保护 | 见 §5 |
 | 前端栈 | Vite + React 19 + TypeScript 5.9 + Zustand + Tailwind/shadcn + Dexie | 任务书初始候选，验证可行 |
-| 桌面端 | **Tauri 优先，Electron 备选**；Phase 8 再定 | 见 §6 |
+| 桌面端 | **Tauri 2**（2026-12-02 确定）；复用 Web 前端，存储沿用 IndexedDB | 见 §6 |
 | 导出 | **从数据模型生成 SVG/PNG**，不依赖引擎渲染 | 见 §7.1 |
 | 数据版本 | `schemaVersion` + 迁移函数链 + 迁移前自动备份 | 见 §7.2 |
 
@@ -244,21 +244,33 @@ interface ProjectRepository {
 ```
 
 - **Web**：Dexie / IndexedDB 实现；
-- **桌面**：同一个接口，实现换成 SQLite（Tauri `plugin-sql`）或直接复用 Dexie（Tauri WebView 也有 IndexedDB）；
+- **桌面（已确定）**：继续复用 Dexie / IndexedDB，见 §6.2；
 - 业务代码只依赖接口，不依赖具体实现。
 
-### 6.2 Tauri vs Electron（Phase 8 再定，此处只给倾向）
+### 6.2 Tauri vs Electron（2026-12-02 确定：Tauri 2）
 
 | 维度 | Tauri 2 | Electron |
 |---|---|---|
 | 安装包体积 | 小（几 MB 级） | 大（100 MB 级） |
 | 内存占用 | 低 | 高 |
-| 原生能力 | Rust 侧 plugin（sql、fs、dialog） | Node 生态最全 |
+| 原生能力 | Rust 侧 plugin（dialog、fs、sql） | Node 生态最全 |
 | 与 Web 前端复用 | 直接复用 | 直接复用 |
 | 维护成本 | 需要 Rust 工具链 | 纯 JS，团队更熟 |
 
-**倾向 Tauri**：CastWeave 只需要「本地文件 + SQLite + 窗口」，不需要 Node 原生模块；体积与内存优势明显。
-若 Phase 8 发现 SQLite 迁移或文件监听有阻塞，再评估 Electron。**这个决定不影响 Phase 1–7 的任何代码结构**。
+**已采用 Tauri 2**（用户 2026-12-02 确认）：CastWeave 只需要「窗口 + 文件对话框 + 现有 IndexedDB」，
+不需要 Node 原生模块；体积与内存优势明显。开发机已具备 VS 2022 C++ 工具链、Windows SDK 与
+WebView2，Rust 工具链按需安装。
+
+同时确定的两项取舍：
+
+- **存储沿用 IndexedDB（Dexie），不迁移 SQLite**：与 Web 版共用仓库层、数据格式与全部单测，
+  升级/备份逻辑不变；SQLite 留到需要外部工具或多进程访问时再评估。
+- **本地文件管理采用「原生导入导出 + `.castweave` 文件关联」**：不引入「每项目一个磁盘文件」的
+  双数据源同步。文件关联使用 `.castweave` 而不是 `.castweave.json`，因为 Windows 只按最后一个
+  扩展名注册关联。
+
+桌面端说明见 [`docs/desktop.md`](../desktop.md)，实现记录见
+[`docs/development-log/phase-8.md`](../development-log/phase-8.md)。
 
 ---
 

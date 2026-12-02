@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { downloadBlob, fileStamp, safeFilePart } from '@/lib/download'
+import { fileStamp, safeFilePart, saveBlob } from '@/lib/download'
 import { svgToPngBlob } from '@/lib/image-export'
 import type { ExportTheme } from '@/lib/svg-export'
 import { useProjectStore } from '@/stores/project-store'
@@ -53,13 +53,13 @@ export function GraphExportActions({ disabled = false }: { disabled?: boolean })
         { theme, fontDataUrl: fontModule?.default },
       )
       const base = `castweave-${safeFilePart(state.project.name)}-${fileStamp()}-${theme}`
+      const blob =
+        format === 'svg'
+          ? new Blob([result.svg], { type: 'image/svg+xml;charset=utf-8' })
+          : await svgToPngBlob(result.svg, result.width, result.height)
 
-      if (format === 'svg') {
-        downloadBlob(new Blob([result.svg], { type: 'image/svg+xml;charset=utf-8' }), `${base}.svg`)
-      } else {
-        const png = await svgToPngBlob(result.svg, result.width, result.height)
-        downloadBlob(png, `${base}.png`)
-      }
+      // 桌面端走系统「另存为」；用户取消时保持菜单打开，不提示成功
+      if (!(await saveBlob(blob, `${base}.${format}`))) return
 
       toast.success(
         `已导出 ${format.toUpperCase()}（${theme === 'dark' ? '深色' : '浅色'}）：${result.width}×${result.height}${format === 'png' ? '（2 倍清晰度）' : ''}`,

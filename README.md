@@ -29,8 +29,8 @@
 
 </details>
 
-> <strong>项目进度 · 阶段 7 已验收通过</strong><br/>
-> 完整测试、体验优化与 Web 发布阶段已于 **2026-12-01** 验收。阶段 0–7 均已完成；阶段 8 按用户决定暂不启动。<br/>
+> <strong>项目进度 · 阶段 8 待验收</strong><br/>
+> 阶段 0–7 均已验收。阶段 8（桌面端扩展）已完成实现与验证：Tauri 2、Windows 安装包、`.castweave` 文件关联，等待验收。<br/>
 > 查看详细记录：[项目进展记录](./docs/progress.md)。
 
 ---
@@ -45,15 +45,42 @@ npm install
 npm run dev        # 开发服务器 http://localhost:5173
 npm run build      # 类型检查 + 生产构建（输出 dist/）
 npm run preview    # 预览生产构建 http://localhost:4173
-npm test           # Vitest（211 用例）
+npm test           # Vitest（214 用例）
 npm run test:e2e   # Playwright E2E（需本机 Chrome，先构建再预览）
 npm run typecheck  # tsc --noEmit
 npm run lint       # ESLint 10
 npm run format     # Prettier 格式化
+
+npm run desktop:dev    # 桌面端开发（需要 Rust 工具链）
+npm run desktop:build  # 构建 Windows 安装包（NSIS）
+npm run desktop:build:signed  # 带签名构建（需证书，见 docs/signing.md）
+npm run release:checksums     # 生成 SHA256SUMS.txt
+npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 ```
 
-## 当前功能（阶段 7）
+桌面端构建环境：Rust stable、VS 2022 C++ 工具链、Windows SDK 与 WebView2；
+详见 [`docs/desktop.md`](./docs/desktop.md)。
 
+## Windows 桌面版
+
+从 [GitHub Releases](https://github.com/dawn070/CastWeave/releases) 下载最新的
+`CastWeave_x.y.z_x64-setup.exe`，双击安装。安装包目前**未做代码签名**，Windows 可能先弹出
+「Windows 已保护你的电脑 / 发布者未知」。
+
+**当前未签名版本在部分电脑上需要以管理员身份运行：**
+
+1. 先点提示中的 **「仍要运行」**；
+2. 如果直接双击仍无法打开，请右键 `castweave.exe` 或开始菜单快捷方式 →
+   **以管理员身份运行**。以管理员方式启动可以绕过 SmartScreen；
+   程序本身并不要求管理员权限，这是未签名版本的临时解决办法。
+
+安装目录为 `%LOCALAPPDATA%\CastWeave`，数据保存在 `%LOCALAPPDATA%\com.castweave.app`，
+卸载不会删除数据；备份与迁移见 [`docs/desktop.md`](./docs/desktop.md)。
+
+## 当前功能（阶段 8）
+
+- **桌面端（Windows）**：Tauri 2 安装包（约 3.12 MiB），复用同一套前端与 IndexedDB 数据；
+  原生「打开 / 另存为」对话框，`.castweave` 文件关联（双击打开、单实例转交）。
 - **项目管理**：左栏「当前项目」打开项目菜单，可新建、切换、重命名、删除小说项目；
   一个项目对应一本小说，数据完全隔离；删除前二次确认并自动备份。启动时恢复上次打开的项目。
 - **外观**：浅色 / 深色 / 跟随系统三态切换，选择保存在本机；顶栏、左栏、浮动层使用克制的半透明材质，
@@ -237,4 +264,8 @@ npm run typecheck && npm run lint && npm test && npm run build
 
 阶段 7（完整测试、体验优化与 Web 发布）已通过 211 个单元测试与 7 个 Playwright E2E，
 并已由用户验收通过（2026-12-01 19:34）。
-阶段 8：桌面端扩展（Tauri / Electron 比较、SQLite、Windows 安装包），按用户决定暂不启动。
+
+阶段 8（桌面端扩展）已完成实现与验证，等待验收：Tauri 2 + 复用 IndexedDB + 原生导入导出
+与 `.castweave` 文件关联。安装包位于
+`src-tauri/target/release/bundle/nsis/CastWeave_0.1.1_x64-setup.exe`（约 3.12 MiB），
+桌面端说明见 [`docs/desktop.md`](./docs/desktop.md)。

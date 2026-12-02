@@ -1,5 +1,5 @@
 import { Download, Upload } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import {
@@ -14,7 +14,15 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { saveBackup } from '@/database/project-repository'
-import { downloadBlob, fileStamp, safeFilePart } from '@/lib/download'
+import {
+  fileNameFromPath,
+  isDesktop,
+  onOpenProjectFile,
+  pickProjectFile,
+  readProjectText,
+  takePendingFile,
+} from '@/lib/desktop'
+import { fileStamp, safeFilePart, saveBlob } from '@/lib/download'
 import { parseProjectFile, serializeProjectFile, type CastWeaveProject } from '@/lib/project-file'
 import { replaceCurrentProject } from '@/services/project-library'
 import { currentSnapshot } from '@/services/project-snapshot'
@@ -47,12 +55,49 @@ export function DataActions() {
   const [failure, setFailure] = useState<ImportFailure | null>(null)
   const [importing, setImporting] = useState(false)
 
-  const handleExport = () => {
+  const handleExport = async () => {
     const text = serializeProjectFile(currentSnapshot())
-    const name = `castweave-${safeFilePart(project.name)}-${fileStamp()}.json`
-    downloadBlob(new Blob([text], { type: 'application/json;charset=utf-8' }), name)
-    toast.success('已导出 JSON 备份')
+    // 桌面端用关联扩展名 .castweave，双击即可用 CastWeave 打开；Web 端保持 .json
+    const extension = isDesktop() ? 'castweave' : 'json'
+    const name = `castweave-${safeFilePart(project.name)}-${fileStamp()}.${extension}`
+    try {
+      const saved = await saveBlob(
+        new Blob([text], { type: 'application/json;charset=utf-8' }),
+        name,
+      )
+      if (saved) {
+        toast.success(extension === 'castweave' ? '已导出项目文件' : '已导出 JSON 备份')
+      }
+    } catch (error) {
+      toast.error(`导出失败：${error instanceof Error ? error.message : '未知错误'}`)
+    }
   }
+
+  /** 校验并放入待确认状态；校验失败只展示问题，不触碰当前项目 */
+  const stageImport = useCallback((fileName: string, text: string) => {
+    const result = parseProjectFile(text)
+    if (!result.ok) {
+      setFailure({ fileName, errors: result.errors })
+      return
+    }
+    setPending({ fileName, snapshot: result.value })
+  }, [])
+
+  /** 读取一个路径（来自原生对话框或文件关联）并进入导入确认 */
+  const openPath = useCallback(
+    async (path: string) => {
+      const fileName = fileNameFromPath(path)
+      try {
+        stageImport(fileName, await readProjectText(path))
+      } catch (error) {
+        setFailure({
+          fileName,
+          errors: [error instanceof Error ? error.message : '无法读取文件'],
+        })
+      }
+    },
+    [stageImport],
+  )
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
@@ -64,14 +109,39 @@ export function DataActions() {
       setFailure({ fileName: file.name, errors: ['文件超过 20 MB，请检查是否选错文件'] })
       return
     }
+    stageImport(file.name, await file.text())
+  }
 
-    const result = parseProjectFile(await file.text())
-    if (!result.ok) {
-      setFailure({ fileName: file.name, errors: result.errors })
+  const handleImportClick = () => {
+    if (!isDesktop()) {
+      fileInputRef.current?.click()
       return
     }
-    setPending({ fileName: file.name, snapshot: result.value })
+    void pickProjectFile().then((path) => {
+      if (path) void openPath(path)
+    })
   }
+
+  // 桌面端：启动时的文件关联路径 + 运行期间第二次双击文件
+  useEffect(() => {
+    if (!isDesktop()) return
+    let disposed = false
+    let unlisten: (() => void) | undefined
+
+    void (async () => {
+      const remove = await onOpenProjectFile((path) => void openPath(path))
+      if (disposed) remove()
+      else unlisten = remove
+
+      const pendingPath = await takePendingFile()
+      if (pendingPath && !disposed) void openPath(pendingPath)
+    })()
+
+    return () => {
+      disposed = true
+      unlisten?.()
+    }
+  }, [openPath])
 
   const handleConfirmImport = async () => {
     if (!pending || importing) return
@@ -107,16 +177,16 @@ export function DataActions() {
       <input
         ref={fileInputRef}
         type="file"
-        accept="application/json,.json"
+        accept="application/json,.json,.castweave"
         className="hidden"
         aria-label="选择要导入的 JSON 文件"
         onChange={(event) => void handleFileChange(event)}
       />
-      <Button variant="ghost" size="sm" onClick={() => fileInputRef.current?.click()}>
+      <Button variant="ghost" size="sm" onClick={handleImportClick}>
         <Upload aria-hidden="true" />
         <span className="hidden lg:inline">导入</span>
       </Button>
-      <Button variant="ghost" size="sm" onClick={handleExport}>
+      <Button variant="ghost" size="sm" onClick={() => void handleExport()}>
         <Download aria-hidden="true" />
         <span className="hidden lg:inline">导出</span>
       </Button>
