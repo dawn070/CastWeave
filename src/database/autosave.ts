@@ -8,6 +8,7 @@ import {
   saveStoredProject,
 } from '@/database/project-repository'
 import type { StoredProject } from '@/database/db'
+import { mockProject, mockRelations } from '@/data/mock-data'
 import {
   CURRENT_SCHEMA_VERSION,
   toProjectFile,
@@ -109,8 +110,9 @@ async function restoreOrSeed(): Promise<void> {
   if (pending && journalMatches && (!stored || pending.savedAt > Date.parse(stored.savedAt))) {
     const parsed = validateProjectFile(pending.file)
     if (parsed.ok) {
-      writeActiveProjectId(parsed.value.project.id)
-      applySnapshot(parsed.value)
+      const restored = withSampleRelations(parsed.value)
+      writeActiveProjectId(restored.project.id)
+      applySnapshot(restored)
       removeJournal()
       await persist(currentSnapshot())
       return
@@ -124,6 +126,10 @@ async function restoreOrSeed(): Promise<void> {
   if (!stored) {
     writeActiveProjectId(useProjectStore.getState().project.id)
     await persist(currentSnapshot())
+    toast.info(
+      '这是内置示例项目《你杀了谁》：人物与关系均为演示数据，可直接编辑，也可从项目菜单新建自己的项目。',
+      { duration: 8000 },
+    )
     return
   }
 
@@ -144,12 +150,34 @@ async function restoreOrSeed(): Promise<void> {
     return
   }
 
+  const restored = withSampleRelations(parsed.value)
+  const sampleRepaired = restored !== parsed.value
   const needsMigration = stored.schemaVersion !== CURRENT_SCHEMA_VERSION
-  if (needsMigration) await saveBackup('migration', stored)
+  if (needsMigration || sampleRepaired) await saveBackup('migration', stored)
 
-  writeActiveProjectId(parsed.value.project.id)
-  applySnapshot(parsed.value)
-  if (needsMigration) await persist(currentSnapshot())
+  writeActiveProjectId(restored.project.id)
+  applySnapshot(restored)
+  if (needsMigration || sampleRepaired) await persist(currentSnapshot())
+}
+
+/**
+ * 早期安装包把示例项目以「零关系」写入了本地数据库，升级后会看到空画布。
+ * 只有仍是未编辑过的内置示例（ID、名称、更新时间都未变且没有关系）才补全示例关系，
+ * 并清空坐标让画布按完整关系重新布局；用户编辑过的项目一律不动。
+ */
+function withSampleRelations(value: CastWeaveProject): CastWeaveProject {
+  const untouched =
+    value.project.id === mockProject.id &&
+    value.project.name === mockProject.name &&
+    value.project.updatedAt === mockProject.updatedAt &&
+    value.relations.length === 0
+  if (!untouched) return value
+  return {
+    ...value,
+    relations: mockRelations.map((relation) => ({ ...relation })),
+    layouts: [],
+    viewState: { ...value.viewState, viewport: null },
+  }
 }
 
 function hasCoreArrays(stored: StoredProject): boolean {

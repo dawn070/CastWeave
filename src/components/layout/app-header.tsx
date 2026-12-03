@@ -2,6 +2,8 @@ import { BrandMark } from '@/components/layout/brand-mark'
 import { ThemeSwitcher } from '@/components/layout/theme-switcher'
 import { DataActions } from '@/components/data/data-actions'
 import { SaveStatus } from '@/components/data/save-status'
+import { Badge } from '@/components/ui/badge'
+import { isSampleProject } from '@/data/mock-data'
 import { useProjectStore } from '@/stores/project-store'
 
 export function AppHeader() {
@@ -20,6 +22,15 @@ export function AppHeader() {
       <div className="flex min-w-0 items-center gap-1.5">
         <span className="hidden text-[11px] text-muted-foreground md:inline">当前项目</span>
         <p className="truncate text-[13px] font-medium">《{project.name}》</p>
+        {isSampleProject(project) && (
+          <Badge
+            variant="outline"
+            className="shrink-0"
+            title="内置示例项目：人物与关系均为演示数据，可自由编辑；也可以从项目菜单新建自己的项目。"
+          >
+            示例
+          </Badge>
+        )}
       </div>
       <div className="ml-auto flex items-center gap-2">
         <SaveStatus />

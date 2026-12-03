@@ -124,6 +124,28 @@ describe('启动与恢复', () => {
     expect(usePersistenceStore.getState().status).toBe('saved')
   })
 
+  it('旧版空白示例项目在启动时补全示例关系', async () => {
+    // 模拟旧安装包写入的示例：人物完整、关系为空、时间戳未变
+    await saveStoredProject(currentSnapshot())
+    resetStores()
+
+    await startPersistence()
+
+    expect(useProjectStore.getState().relations).toHaveLength(18)
+    expect((await loadStoredProject())?.relations).toHaveLength(18)
+  })
+
+  it('用户编辑过的示例项目不会被补全关系覆盖', async () => {
+    const edited = currentSnapshot()
+    edited.project = { ...edited.project, updatedAt: new Date().toISOString() }
+    await saveStoredProject(edited)
+    resetStores()
+
+    await startPersistence()
+
+    expect(useProjectStore.getState().relations).toHaveLength(0)
+  })
+
   it('数据库写入未完成时，用关闭前的同步日志恢复最新修改', async () => {
     const snapshot = currentSnapshot()
     snapshot.persons = [

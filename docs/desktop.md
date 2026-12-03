@@ -14,7 +14,7 @@
 ## 2. 安装与启动
 
 1. 从 [GitHub Releases](https://github.com/dawn070/CastWeave/releases/latest) 下载
-   `CastWeave_0.1.1_x64-setup.exe`（当前版本 v0.1.1）；本地构建的安装包位于
+   `CastWeave_0.1.2_x64-setup.exe`（当前版本 v0.1.2）；本地构建的安装包位于
    `src-tauri/target/release/bundle/nsis/`。
 2. 按向导完成安装；开始菜单与桌面快捷方式指向 CastWeave。
 3. 首次启动会创建窗口（默认 1440×900，最小 1280×800）。

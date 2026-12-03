@@ -63,9 +63,9 @@ npm run test:desktop   # 对已安装的桌面端做黑盒冒烟
 
 ## Windows 桌面版
 
-当前版本 **v0.1.1**（2026-12-02 发布）。从
+当前版本 **v0.1.2**（2026-12-03 发布）。从
 [GitHub Releases](https://github.com/dawn070/CastWeave/releases/latest) 下载
-`CastWeave_0.1.1_x64-setup.exe` 和 `SHA256SUMS.txt`，双击安装。安装包目前**未做代码签名**，
+`CastWeave_0.1.2_x64-setup.exe` 和 `SHA256SUMS.txt`，双击安装。安装包目前**未做代码签名**，
 Windows 可能先弹出「Windows 已保护你的电脑 / 发布者未知」。
 
 **当前未签名版本在部分电脑上需要以管理员身份运行：**
@@ -80,7 +80,7 @@ Windows 可能先弹出「Windows 已保护你的电脑 / 发布者未知」。
 下载后可校验：
 
 ```powershell
-Get-FileHash .\CastWeave_0.1.1_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\CastWeave_0.1.2_x64-setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -117,8 +117,8 @@ Get-Content .\SHA256SUMS.txt
   - 群体：名称、类型、颜色、成员增删、画布上折叠 / 展开（开关）。
   - 删除人物会级联删除其关系与坐标；删除群体只解除归属。
 - **本地保存**：修改自动写入浏览器 IndexedDB，刷新或重开浏览器后恢复（含节点位置、视口、折叠状态）；
-  顶栏显示「已保存 10:09 / 保存中 / 保存失败 / 读取失败」。初始为 1 项目 / 5 群体 / 20 人物，
-  **关系初始为空**。
+  顶栏显示「已保存 10:09 / 保存中 / 保存失败 / 读取失败」。首次启动载入内置示例项目
+  《你杀了谁》（5 群体 / 20 人物 / 18 条关系），顶栏与画布标注「示例」，可直接编辑或新建空白项目。
 - **快捷操作**：选中关系线或单个人物按 `Delete` 直接删除；选中群体或多个人物会先弹窗确认；
   `Ctrl+Z`（macOS `Cmd+Z`）撤回上一步修改（创建、编辑、删除、成员变更、拖动、重新布局）。
   撤销栈保留最近 50 步，刷新或导入后清空。
@@ -176,7 +176,7 @@ Get-Content .\SHA256SUMS.txt
 │   │   └── ui/                   # Button / Input / Badge / Dialog / Select / Popover / Switch / 分段控件
 │   ├── database/                 # Dexie 表、项目仓库、活跃项目、自动保存与恢复（唯一访问 IndexedDB 的层）
 │   ├── services/                 # project-snapshot（整体快照）、project-library（多项目管理）
-│   ├── data/mock-data.ts         # 初始示例数据（关系初始为空）
+│   ├── data/mock-data.ts         # 内置示例项目（20 人物 / 5 群体 / 18 关系）
 │   ├── lib/                      # id / drafts / validation / relations / graph-layout /
 │   │                             #   auto-layout / layout-elk / node-placement / person-query /
 │   │                             #   project-file / group-palette / svg-export / image-export /
@@ -285,7 +285,8 @@ npm run typecheck && npm run lint && npm test && npm run build
 
 - 代码签名：本地证书用 `npm run desktop:build:signed`；免费开源签名的完整流程见
   [`docs/signing.md`](./docs/signing.md)（SignPath Foundation 暂未申请）。
-- 发布新版本：`v0.1.1` 已于 2026-12-02 发布（安装包 + `SHA256SUMS.txt`），
-  后续版本按 [项目进展记录](./docs/progress.md) 与 [`docs/signing.md`](./docs/signing.md)
+- 发布新版本：`v0.1.2` 已于 2026-12-03 发布（安装包 + `SHA256SUMS.txt`），
+  修复内置示例项目首次打开时没有关系连线的问题；后续版本按
+  [项目进展记录](./docs/progress.md) 与 [`docs/signing.md`](./docs/signing.md)
   中的流程构建、校验并发布。
 - Windows 10 实机验证与自动更新（当前均未做）。

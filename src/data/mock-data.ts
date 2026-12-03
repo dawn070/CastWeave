@@ -1,7 +1,7 @@
 import type { Group, Person, Project, Relation } from '@/types/models'
 
 /**
- * 阶段 1 展示用 mock 数据（任务书 Q6：本阶段用 mock 数据验收）。
+ * 内置示例项目（安装后首次启动时写入本地）。
  *
  * 家族名与人物名取自用户提供的《你杀了谁》人物关系 PPT；
  * 2026-11-26 按用户两次更正调整了群体归属、真名与人物关系：
@@ -12,16 +12,23 @@ import type { Group, Person, Project, Relation } from '@/types/models'
  * - 无群体人物（加贺恭一郎、榊警官、桧川大志、桧川真穗、金森登纪子）用空 groupIds 表示，
  *   画布上的归属规则见技术选型 §5.1：无群体人物在元层单独占位，不伪造群体。
  *
- * 仍未覆盖完整原著设定：简介以外的关系描述均为占位，阶段 2 接入真实录入、阶段 3 接入
- * Relation 实体后整体替换。
+ * 人物与关系都是演示数据，界面会以「示例」标记说明；用户可自由修改或另建空白项目。
  */
 
+/** 内置示例项目的固定 ID：界面据此显示「示例」标记 */
+export const SAMPLE_PROJECT_ID = 'project_001'
+
 export const mockProject: Project = {
-  id: 'project_001',
+  id: SAMPLE_PROJECT_ID,
   name: '你杀了谁',
   schemaVersion: 2,
   createdAt: '2026-11-24T21:00:00+08:00',
   updatedAt: '2026-11-26T15:57:00+08:00',
+}
+
+/** 是否为内置示例项目（用于「示例」标记与旧安装数据补全） */
+export function isSampleProject(project: Pick<Project, 'id'>): boolean {
+  return project.id === SAMPLE_PROJECT_ID
 }
 
 export const mockGroups: Group[] = [
@@ -251,5 +258,172 @@ export const mockPersons: Person[] = [
   },
 ]
 
-/** 阶段 3：关系由用户逐条录入，初始为空，不伪造原著关系 */
-export const mockRelations: Relation[] = []
+/**
+ * 内置示例关系：与文档里的演示项目 docs/projects/youkilledwho.json 一致。
+ * 安装后首次启动即可看到完整连线，避免空白画布被误认为故障；
+ * 用户可自由修改、删除，或新建空白项目从头录入。
+ */
+export const mockRelations: Relation[] = [
+  {
+    id: 'relation_01',
+    projectId: mockProject.id,
+    sourceId: 'person_chizuru',
+    targetId: 'person_yoichi',
+    type: '夫妻',
+    directed: false,
+    notes: '',
+  },
+  {
+    id: 'relation_02',
+    projectId: mockProject.id,
+    sourceId: 'person_chizuru',
+    targetId: 'person_rie',
+    type: '母女',
+    directed: true,
+    notes: '',
+  },
+  {
+    id: 'relation_03',
+    projectId: mockProject.id,
+    sourceId: 'person_yoichi',
+    targetId: 'person_rie',
+    type: '父女',
+    directed: true,
+    notes: '',
+  },
+  {
+    id: 'relation_04',
+    projectId: mockProject.id,
+    sourceId: 'person_rie',
+    targetId: 'person_masaya',
+    type: '订婚',
+    directed: false,
+    notes: '的场雅也是樱木理惠的未婚夫',
+  },
+  {
+    id: 'relation_05',
+    projectId: mockProject.id,
+    sourceId: 'person_yumiko',
+    targetId: 'person_masanao',
+    type: '夫妻',
+    directed: false,
+    notes: '',
+  },
+  {
+    id: 'relation_06',
+    projectId: mockProject.id,
+    sourceId: 'person_yumiko',
+    targetId: 'person_tomoka',
+    type: '母女',
+    directed: true,
+    notes: '',
+  },
+  {
+    id: 'relation_07',
+    projectId: mockProject.id,
+    sourceId: 'person_masanao',
+    targetId: 'person_tomoka',
+    type: '父女',
+    directed: true,
+    notes: '',
+  },
+  {
+    id: 'relation_08',
+    projectId: mockProject.id,
+    sourceId: 'person_keiko',
+    targetId: 'person_shunsaku',
+    type: '夫妻',
+    directed: false,
+    notes: '',
+  },
+  {
+    id: 'relation_09',
+    projectId: mockProject.id,
+    sourceId: 'person_hitoshi',
+    targetId: 'person_shunsaku',
+    type: '下属',
+    directed: true,
+    notes: '小坂均在职场上是高塚俊策的下属',
+  },
+  {
+    id: 'relation_10',
+    projectId: mockProject.id,
+    sourceId: 'person_nanami',
+    targetId: 'person_hitoshi',
+    type: '夫妻',
+    directed: false,
+    notes: '',
+  },
+  {
+    id: 'relation_11',
+    projectId: mockProject.id,
+    sourceId: 'person_nanami',
+    targetId: 'person_kaito',
+    type: '母子',
+    directed: true,
+    notes: '',
+  },
+  {
+    id: 'relation_12',
+    projectId: mockProject.id,
+    sourceId: 'person_hitoshi',
+    targetId: 'person_kaito',
+    type: '父子',
+    directed: true,
+    notes: '',
+  },
+  {
+    id: 'relation_13',
+    projectId: mockProject.id,
+    sourceId: 'person_shizue',
+    targetId: 'person_haruna',
+    type: '侄女',
+    directed: true,
+    notes: '鹫尾春娜是山之内静枝的侄女',
+  },
+  {
+    id: 'relation_14',
+    projectId: mockProject.id,
+    sourceId: 'person_shizue',
+    targetId: 'person_eisuke',
+    type: '侄女婿',
+    directed: true,
+    notes: '鹫尾英辅是山之内静枝的侄女婿',
+  },
+  {
+    id: 'relation_15',
+    projectId: mockProject.id,
+    sourceId: 'person_eisuke',
+    targetId: 'person_haruna',
+    type: '夫妻',
+    directed: false,
+    notes: '',
+  },
+  {
+    id: 'relation_16',
+    projectId: mockProject.id,
+    sourceId: 'person_haruna',
+    targetId: 'person_tokiko',
+    type: '同事（前辈）',
+    directed: false,
+    notes: '金森登纪子是鹫尾春娜的前辈同事',
+  },
+  {
+    id: 'relation_17',
+    projectId: mockProject.id,
+    sourceId: 'person_tokiko',
+    targetId: 'person_kaga',
+    type: '父亲的保姆',
+    directed: true,
+    notes: '金森登纪子照顾加贺恭一郎的父亲',
+  },
+  {
+    id: 'relation_18',
+    projectId: mockProject.id,
+    sourceId: 'person_mao',
+    targetId: 'person_hinokawa',
+    type: '兄妹',
+    directed: true,
+    notes: '桧川真穗是桧川大志的妹妹；原著关系图标注「姐妹」',
+  },
+]

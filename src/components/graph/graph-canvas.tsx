@@ -27,6 +27,7 @@ import { PersonNode, type PersonNodeData } from '@/components/graph/person-node'
 import { RelationEdge, type RelationEdgeData } from '@/components/graph/relation-edge'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { SAMPLE_PROJECT_ID } from '@/data/mock-data'
 import { autoLayout } from '@/lib/auto-layout'
 import { resolveGroupColor, UNGROUPED_COLOR } from '@/lib/group-palette'
 import {
@@ -684,6 +685,16 @@ function GraphCanvasInner() {
                   </>
                 )}
               </div>
+              {projectId === SAMPLE_PROJECT_ID && (
+                <div
+                  className="nm-canvas-chip rounded-full px-3 py-1.5 text-[11px] text-muted-foreground"
+                  title="这是内置示例项目：人物与关系均为演示数据，可自由修改或删除。"
+                >
+                  <span className="font-medium text-foreground">示例数据</span>
+                  <span className="text-muted-foreground/40"> · </span>
+                  关系已预填，可直接编辑
+                </div>
+              )}
             </div>
 
             <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center pr-[344px] pl-4">

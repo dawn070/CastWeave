@@ -3,9 +3,11 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 
 import { ConfirmDialog } from '@/components/common/confirm-dialog'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { isSampleProject } from '@/data/mock-data'
 import {
   createProject,
   deleteProject,
@@ -223,13 +225,23 @@ export function ProjectSwitcher() {
                         {current && <Check className="size-3.5 text-primary" aria-hidden="true" />}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span
-                          className={cn(
-                            'block truncate text-[13px]',
-                            current && 'font-medium text-primary',
+                        <span className="flex min-w-0 items-center gap-1">
+                          <span
+                            className={cn(
+                              'block truncate text-[13px]',
+                              current && 'font-medium text-primary',
+                            )}
+                          >
+                            {item.name}
+                          </span>
+                          {isSampleProject(item) && (
+                            <Badge
+                              variant="outline"
+                              className="shrink-0 px-1 py-0 text-[9px] leading-3"
+                            >
+                              示例
+                            </Badge>
                           )}
-                        >
-                          {item.name}
                         </span>
                         <span className="block truncate text-[10.5px] text-muted-foreground">
                           {item.persons} 人物 · {item.relations} 关系 ·{' '}

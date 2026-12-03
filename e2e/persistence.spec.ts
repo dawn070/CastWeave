@@ -20,7 +20,10 @@ test('关闭浏览器后重新打开仍能恢复项目', async () => {
   try {
     const page = first.pages()[0] ?? (await first.newPage())
     await page.goto(BASE_URL)
+    // 首次启动的内置示例就应带完整关系，并明确标注「示例」
     await expect(page.locator('.react-flow__node-person')).toHaveCount(20)
+    await expect(page.locator('.react-flow__edge')).toHaveCount(18)
+    await expect(page.getByText('示例数据')).toBeVisible()
 
     await page.getByLabel('选择要导入的 JSON 文件').setInputFiles('docs/projects/youkilledwho.json')
     const dialog = page.getByRole('alertdialog')

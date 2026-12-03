@@ -1,7 +1,7 @@
 {
   "name": "castweave",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "CastWeave：手动录入型小说人物关系管理与可视化工具",
   "scripts": {

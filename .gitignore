@@ -11,6 +11,8 @@ src-tauri/gen/schemas/
 .DS_Store
 Thumbs.db
 
+CastWeave-开发任务书.md
+
 # 用户提供的原著素材：不进入公开仓库（第三方版权）
 *.pdf
 *.ppt

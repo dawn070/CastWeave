@@ -1,8 +1,13 @@
-import { mockGroups, mockPersons, mockProject, mockRelations } from '@/data/mock-data'
+import { mockGroups, mockPersons, mockProject } from '@/data/mock-data'
 import { useProjectStore } from '@/stores/project-store'
 import { useUiStore } from '@/stores/ui-store'
 
-/** 每个测试前恢复初始数据，避免用例互相污染 */
+/**
+ * 每个测试前恢复初始数据，避免用例互相污染。
+ *
+ * 关系固定从空开始：示例项目自带的 18 条演示关系由 e2e 验证，
+ * 单元测试专注于 CRUD 与布局逻辑，不依赖示例关系的内容。
+ */
 export function resetStores() {
   useProjectStore.setState({
     project: { ...mockProject },
@@ -12,7 +17,7 @@ export function resetStores() {
       aliases: [...person.aliases],
       groupIds: [...person.groupIds],
     })),
-    relations: mockRelations.map((relation) => ({ ...relation })),
+    relations: [],
     layouts: [],
   })
   useProjectStore.getState().clearHistory()
